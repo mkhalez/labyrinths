@@ -1,4 +1,4 @@
 algorithm: prim
 width: 10
-height: 10
+height: 11
 output: generated_maze.txt
