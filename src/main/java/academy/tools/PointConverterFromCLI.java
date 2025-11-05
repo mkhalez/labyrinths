@@ -3,7 +3,7 @@ package academy.tools;
 import academy.maze.dto.Point;
 import picocli.CommandLine;
 
-public class PointConverter implements CommandLine.ITypeConverter<Point> {
+public class PointConverterFromCLI implements CommandLine.ITypeConverter<Point> {
     @Override
     public Point convert(String value) throws TypeNotPresentException {
         try {

@@ -1,15 +1,16 @@
 package academy;
 
-import academy.appconfiguration.AppConfigForGenerate;
-import academy.appconfiguration.AppConfigForSolve;
+import academy.generators.ControllerToGenerateImpl;
+import academy.generators.appconfig.AppConfigForGenerate;
+import academy.generators.interfaces.ControllerToGenerate;
+import academy.solvers.appconfig.AppConfigForSolve;
 import academy.maze.dto.Point;
-import academy.tools.PointConverter;
+import academy.tools.PointConverterFromCLI;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectReader;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 import java.io.File;
 import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -115,10 +116,16 @@ class GenerateCommand implements Runnable {
         description = "algorithm to generate(prima)")
     String algorithm;
 
-    @Option(names = {"--width"}, required = true, description = "width of matrix with sensitive space")
+    @Option(
+        names = {"--width"}, required = true,
+        description = "width of matrix with sensitive space"
+    )
     int width;
 
-    @Option(names = {"--height"}, required = true, description = "height of matrix with sensitive space")
+    @Option(
+        names = {"--height"}, required = true,
+        description = "height of matrix with sensitive space"
+    )
     int height;
 
     @Option(names = {"--output"}, description = "the name of the file to save the result to")
@@ -128,8 +135,8 @@ class GenerateCommand implements Runnable {
     public void run() {
         if(config == null) config = loadConfig();
 
-        System.out.println("generate of us");
-        System.out.println(config);
+        ControllerToGenerate controller = new ControllerToGenerateImpl(config);
+        System.out.println(controller.execute());
     }
 
     private AppConfigForGenerate loadConfig() {
@@ -169,7 +176,7 @@ class SolverCommand implements Runnable {
         names = {"--start"},
         required = true,
         description = "start point",
-        converter = {PointConverter.class}
+        converter = {PointConverterFromCLI.class}
     )
     Point start;
 
@@ -177,7 +184,7 @@ class SolverCommand implements Runnable {
         names = {"--end"},
         required = true,
         description = "finish point",
-        converter = {PointConverter.class}
+        converter = {PointConverterFromCLI.class}
     )
     Point end;
 
@@ -198,4 +205,5 @@ class SolverCommand implements Runnable {
         System.out.println("solve of us");
         System.out.println(config);
     }
+
 }
