@@ -1,5 +1,6 @@
 package academy.generators.algoforgenerate;
 
+import academy.generators.algoforgenerate.toolstogenerate.Edge;
 import academy.generators.interfaces.Generator;
 import academy.maze.dto.Maze;
 import java.util.ArrayList;
@@ -14,47 +15,21 @@ public class GeneratorByPrim implements Generator {
     private final int rows;
     private final int cols;
     private final int totalNumber;
-    Set<Integer> passedVertex = new HashSet<>();
-    Set<Edge> edges = new HashSet<>();
 
-    private static class Edge {
-        int oneVertex;
-        int twoVertex;
-
-        public Edge(int oneVertex, int twoVertex) {
-            this.oneVertex = oneVertex;
-            this.twoVertex = twoVertex;
-        }
-
-        @Override
-        public boolean equals(Object object) {
-            if (this == object) return true;
-            if (object == null || getClass() != object.getClass()) return false;
-            Edge edge = (Edge)object;
-            if(edge.oneVertex == this.oneVertex && edge.twoVertex == this.twoVertex) return true;
-            return edge.twoVertex == this.oneVertex && edge.oneVertex == this.twoVertex;
-        }
-
-        @Override
-        public int hashCode() {
-            int v1 = Math.min(oneVertex, twoVertex);
-            int v2 = Math.max(oneVertex, twoVertex);
-            return Objects.hash(v1, v2);
-        }
-
-    }
 
     public GeneratorByPrim(int height, int width) {
         rows = height;
         cols = width;
         totalNumber = cols * rows;
         matrix = new int[totalNumber][totalNumber];
-
     }
 
     @Override
     public Maze generate() {
-        createGridMatrix();
+        Set<Integer> passedVertex = new HashSet<>();
+        Set<Edge> edges = new HashSet<>();
+
+        createGridMatrix(totalNumber, cols, rows, matrix);
 
         Random random = new Random();
 
@@ -70,8 +45,8 @@ public class GeneratorByPrim implements Generator {
             int indexOfEdges = random.nextInt(listEdges.size());
             Edge currentEdge = listEdges.get(indexOfEdges);
 
-            int firstVertex = currentEdge.oneVertex;
-            int secondVertex = currentEdge.twoVertex;
+            int firstVertex = currentEdge.oneVertex();
+            int secondVertex = currentEdge.twoVertex();
             if(passedVertex.contains(firstVertex) && passedVertex.contains(secondVertex)) {
 
                 matrix[firstVertex][secondVertex] = 0;
@@ -97,24 +72,5 @@ public class GeneratorByPrim implements Generator {
         }
 
         return new Maze(matrix);
-    }
-
-    public void createGridMatrix() {
-        for(int i = 0; i < totalNumber; i++) {
-            int currentRow = i / cols;
-            int currentCol = i % cols;
-
-            //верхняя связь
-            if(currentRow > 0) matrix[i][i - cols] = 1;
-
-            // нижняя связь
-            if(currentRow < rows - 1) matrix[i][i + cols] = 1;
-
-            // связь справа
-            if(currentCol > 0) matrix[i][i-1] = 1;
-
-            // связь слева
-            if(currentCol < cols - 1) matrix[i][i+1] = 1;
-        }
     }
 }

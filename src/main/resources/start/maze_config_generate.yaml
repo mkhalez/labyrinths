@@ -2,4 +2,4 @@ algorithm: prim
 width: 20
 height: 20
 output: generated_maze.txt
-surface: GREY_WALL
+surface: GRAY_WALL

@@ -115,7 +115,7 @@ class GenerateCommand implements Runnable {
     }
 
     @Option(names = {"--algorithm"},  required = true,
-        description = "algorithm to generate(prima)")
+        description = "algorithm to generate(prim, dfs)")
     String algorithm;
 
     @Option(

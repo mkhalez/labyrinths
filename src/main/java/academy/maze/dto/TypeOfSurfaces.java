@@ -2,7 +2,7 @@ package academy.maze.dto;
 
 public enum TypeOfSurfaces {
     ASCII ("#", " "),
-    GREY_WALL ("\uD83D\uDFEA", "\u3000");
+    GRAY_WALL ("\uD83D\uDFEA", "\u3000");
 
     private final String surface;
     private final String space;
@@ -23,7 +23,7 @@ public enum TypeOfSurfaces {
     public static TypeOfSurfaces fromString(String name) {
         return switch (name) {
             case "ASCII" -> ASCII;
-            case "GREY_WALL" -> GREY_WALL;
+            case "GRAY_WALL" -> GRAY_WALL;
             default -> throw new IllegalArgumentException("Unknown surface: " + name);
         };
     }

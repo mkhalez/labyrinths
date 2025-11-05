@@ -1,5 +1,6 @@
 package academy.generators;
 
+import academy.generators.algoforgenerate.GeneratorByDFS;
 import academy.generators.algoforgenerate.GeneratorByPrim;
 import academy.generators.appconfig.AppConfigForGenerate;
 import academy.generators.interfaces.ControllerToGenerate;
@@ -27,6 +28,9 @@ public class ControllerToGenerateImpl implements ControllerToGenerate {
             case "prim":
                 generator = new GeneratorByPrim(config.height(), config.width());
                 break;
+            case "dfs":
+                generator = new GeneratorByDFS(config.height(), config.width());
+                break;
             default:
                 return false;
         }
@@ -37,7 +41,6 @@ public class ControllerToGenerateImpl implements ControllerToGenerate {
     @Override
     public void generate() {
         maze = generator.generate();
-
     }
 
     @Override
