@@ -1,8 +1,9 @@
 package academy.solvers.appconfig;
 
 import academy.maze.dto.Point;
+import academy.maze.dto.TypeOfSurfaces;
 
-public record AppConfigForSolve(String algorithm, String fileWithMaze, Point start, Point end, String output) {
+public record AppConfigForSolve(String algorithm, String fileWithMaze, Point start, Point end, String output, TypeOfSurfaces surface) {
 //    @Override
 //    public String toString() {
 //        return
@@ -14,7 +15,8 @@ public record AppConfigForSolve(String algorithm, String fileWithMaze, Point sta
 //            endX: %d
 //            endY: %d
 //            output: %s
-//            """.formatted(algorithm, fileWithMaze, start.x(), start.y(), end.x(), end.y(), output);
+//            surface: %s
+//            """.formatted(algorithm, fileWithMaze, start.x(), start.y(), end.x(), end.y(), output, surface.getSurface());
 //    }
 }
 

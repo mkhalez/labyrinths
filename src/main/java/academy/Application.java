@@ -3,9 +3,11 @@ package academy;
 import academy.generators.ControllerToGenerateImpl;
 import academy.generators.appconfig.AppConfigForGenerate;
 import academy.generators.interfaces.ControllerToGenerate;
+import academy.maze.dto.TypeOfSurfaces;
 import academy.solvers.appconfig.AppConfigForSolve;
 import academy.maze.dto.Point;
 import academy.tools.PointConverterFromCLI;
+import academy.tools.TypeOfSurfacesConverterFromCLI;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectReader;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
@@ -84,10 +86,10 @@ public class Application implements Runnable {
 
             var map = YAML_READER.readValue(configFile, Map.class);
             if (map.containsKey("algorithm") && map.containsKey("width")
-                && map.containsKey("height")) {
+                && map.containsKey("height") && map.containsKey("surface")) {
                 return YAML_READER.readValue(configFile, AppConfigForGenerate.class);
             } else if (map.containsKey("algorithm") && map.containsKey("start")
-                && map.containsKey("end")) {
+                && map.containsKey("end") && map.containsKey("surface")) {
                 return YAML_READER.readValue(configFile, AppConfigForSolve.class);
             }
             return null;
@@ -128,8 +130,17 @@ class GenerateCommand implements Runnable {
     )
     int height;
 
-    @Option(names = {"--output"}, description = "the name of the file to save the result to")
+    @Option(
+        names = {"--output"}, description = "the name of the file to save the result to"
+    )
     String output;
+
+    @Option(
+        names = {"--surface"}, required = true,
+        description = "type of surface to preset maze(ASCII, GREY_WALL)",
+        converter = {TypeOfSurfacesConverterFromCLI.class}
+    )
+    TypeOfSurfaces surface;
 
     @Override
     public void run() {
@@ -140,7 +151,7 @@ class GenerateCommand implements Runnable {
     }
 
     private AppConfigForGenerate loadConfig() {
-        return new AppConfigForGenerate(algorithm, width, height, output);
+        return new AppConfigForGenerate(algorithm, width, height, output, surface);
     }
 }
 
@@ -194,8 +205,15 @@ class SolverCommand implements Runnable {
     )
     String output;
 
+    @Option(
+        names = {"--surface"}, required = true,
+        description = "type of surface to preset maze(ASCII, GREY_WALL)",
+        converter = {TypeOfSurfacesConverterFromCLI.class}
+    )
+    TypeOfSurfaces surface;
+
     private AppConfigForSolve loadConfig() {
-        return new AppConfigForSolve(algorithm, nameofFileWithMaze, start, end, output);
+        return new AppConfigForSolve(algorithm, nameofFileWithMaze, start, end, output, surface);
     }
 
     @Override

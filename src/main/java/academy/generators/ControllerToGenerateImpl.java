@@ -37,40 +37,42 @@ public class ControllerToGenerateImpl implements ControllerToGenerate {
     @Override
     public void generate() {
         maze = generator.generate();
+
     }
 
     @Override
     public void presentation() {
         int rows = config.height();
         int cols = config.width();
-
-        StringBuilder result = new StringBuilder("#".repeat(cols * 2 + 1) + "\n");
+        String surface = config.surface().getSurface();
+        String space = config.surface().getSpace();
+        StringBuilder result = new StringBuilder(surface.repeat(cols * 2 + 1) + "\n");
         for(int i = 0; i < rows; i++) {
             for(int j = 0; j < cols; j++) {
-                if(j == 0) result.append("#");
-                result.append(" ");
+                if(j == 0) result.append(surface);
+                result.append(space);
                 if(j == cols - 1) {
-                    result.append("#\n");
+                    result.append(surface).append("\n");
 
                     if(i == rows - 1) {
-                        result.append("#".repeat(cols * 2 + 1)).append("\n");
+                        result.append(surface.repeat(cols * 2 + 1)).append("\n");
                         continue;
                     };
 
-                    result.append("#");
+                    result.append(surface);
 
                     for(int k = 0, indexOfCellToCompare = 0; k < cols * 2 - 1; k++) {
                         if(k % 2 == 1) {
-                            result.append("#");
+                            result.append(surface);
                             continue;
                         }
                         int upperIndexInMatrix = i * cols + indexOfCellToCompare;
                         int lowerIndexInMatrix = (i + 1) * cols + indexOfCellToCompare;
-                        if(maze.adjacencyMatrix()[upperIndexInMatrix][lowerIndexInMatrix] == 1) result.append(" ");
-                        else result.append("#");
+                        if(maze.adjacencyMatrix()[upperIndexInMatrix][lowerIndexInMatrix] == 1) result.append(space);
+                        else result.append(surface);
                         indexOfCellToCompare++;
                     }
-                    result.append("#\n");
+                    result.append(surface).append("\n");
 
                     continue;
                 }
@@ -78,11 +80,11 @@ public class ControllerToGenerateImpl implements ControllerToGenerate {
                 int response = maze.adjacencyMatrix()[i * cols + j][i * cols + j + 1];
                 switch (response) {
                     case 0:
-                        result.append("#");
+                        result.append(surface);
                         break;
 
                     case 1:
-                        result.append(" ");
+                        result.append(space);
                         break;
                 }
             }

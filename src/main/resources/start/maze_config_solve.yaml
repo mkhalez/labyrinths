@@ -7,3 +7,4 @@ end:
   x: 3
   y: 4
 output: solution_maze1.txt
+surface: ASCII
