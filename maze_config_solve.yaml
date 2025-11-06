@@ -1,10 +1,9 @@
 algorithm: astar
-fileWithMaze: maze1.txt
+fileWithMaze: result
 start:
   x: 1
   y: 2
 end:
   x: 3
   y: 4
-output: solution_maze1.txt
-surface: ASCII
+surface: GRAY_WALL

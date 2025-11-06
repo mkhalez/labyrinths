@@ -58,6 +58,6 @@ public class GeneratorByDFS implements Generator {
                 flowOfVertex.push(randomEdge);
             }
         }
-        return new Maze(matrix);
+        return new Maze(matrix, rows, cols);
     }
 }

@@ -4,18 +4,15 @@ import academy.generators.ControllerToGenerateImpl;
 import academy.generators.appconfig.AppConfigForGenerate;
 import academy.generators.interfaces.ControllerToGenerate;
 import academy.maze.dto.TypeOfSurfaces;
-import academy.tools.TypeOfSurfacesConverterFromCLI;
+import academy.tools.entites.TypeOfSurfacesConverterFromCLI;
 import picocli.CommandLine;
-
-import java.io.File;
-import java.io.IOException;
 
 @CommandLine.Command(
     name = "generate",
     description = "generate maze",
     mixinStandardHelpOptions = true
 )
-class GenerateCommand implements Runnable {
+public class GenerateCommand implements Runnable {
 
     private AppConfigForGenerate config;
 
@@ -49,7 +46,7 @@ class GenerateCommand implements Runnable {
 
     @CommandLine.Option(
         names = {"--surface"}, required = true,
-        description = "type of surface to preset maze(ASCII, GREY_WALL)",
+        description = "type of surface to preset maze(ASCII, GRAY_WALL)",
         converter = {TypeOfSurfacesConverterFromCLI.class}
     )
     TypeOfSurfaces surface;
@@ -59,15 +56,6 @@ class GenerateCommand implements Runnable {
         if (config == null) config = loadConfig();
 
         ControllerToGenerate controller = new ControllerToGenerateImpl(config);
-        File file = new File("hello.txt");
-        try {
-            boolean created = file.createNewFile();
-            if (created)
-                System.out.println("File has been created");
-        } catch (IOException ex) {
-
-            System.out.println(ex.getMessage());
-        }
         System.out.println(controller.execute());
     }
 

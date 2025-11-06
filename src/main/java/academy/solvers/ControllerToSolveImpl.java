@@ -1,0 +1,95 @@
+package academy.solvers;
+
+import academy.solvers.toolstodispaly.entites.DisplayInConsoleAfterSolve;
+import academy.solvers.toolstodispaly.entites.DisplayInFileAfterSolve;
+import academy.solvers.toolstodispaly.interfaces.OutputHandlerAfterSolve;
+import academy.solvers.toolstosolve.CreatingMazeFromFile;
+import academy.maze.dto.Maze;
+import academy.solvers.appconfig.AppConfigForSolve;
+import academy.solvers.interfaces.ControllerToSolve;
+import academy.solvers.interfaces.Solver;
+import academy.solvers.toolstosolve.SolverByAstar;
+import academy.solvers.toolstosolve.SolverByDijkstra;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+
+public class ControllerToSolveImpl implements ControllerToSolve {
+    AppConfigForSolve config;
+    private Solver solver;
+    private OutputHandlerAfterSolve displayer;
+    private Maze finalMaze;
+
+    public ControllerToSolveImpl(AppConfigForSolve config) {
+        this.config = config;
+    }
+
+    @Override
+    public boolean validate() {
+
+        switch (config.algorithm()) {
+            case "dijkstra":
+                solver = new SolverByDijkstra();
+                break;
+            case "astar":
+                solver = new SolverByAstar();
+                break;
+            default:
+                return false;
+        }
+
+        if(!config.fileWithMaze().endsWith(".txt")) {
+            config = new AppConfigForSolve(config.algorithm(),
+                config.fileWithMaze() + ".txt", config.start(),
+                config.end(), config.output(), config.surface());
+        }
+
+        File fileWithMaze = new File(config.fileWithMaze());
+        if(!fileWithMaze.exists()) return false;
+
+        Maze startMaze = CreatingMazeFromFile.createMaze(config.fileWithMaze());
+        if(startMaze == null) return false;
+
+        if(config.start().x() < 0 || config.start().x() > startMaze.initialRows() - 1 ||
+            config.start().y() < 0 || config.start().y() > startMaze.initialCols() - 1 ||
+            config.end().x() < 0 || config.end().x() > startMaze.initialRows() - 1 ||
+            config.end().y() < 0 || config.end().y() > startMaze.initialCols() - 1) {
+            return false;
+        }
+
+        if(config.output() == null) {
+            displayer = new DisplayInConsoleAfterSolve();
+            return true;
+        }
+
+        if(!config.output().endsWith(".txt")) {
+            config = new AppConfigForSolve(config.algorithm(), config.fileWithMaze(),
+                config.start(), config.end(), config.output() + ".txt", config.surface());
+        }
+
+        try {
+            File fileToSave = new File(config.output());
+            if(!fileToSave.exists()) {
+                if (fileToSave.createNewFile()) displayer = new DisplayInFileAfterSolve();
+                else return false;
+            }
+            FileWriter writer = new FileWriter(config.output(), false);
+            writer.close();
+            displayer = new DisplayInFileAfterSolve();
+            return true;
+
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
+    @Override
+    public void presentation() {
+        displayer.display(finalMaze, config);
+    }
+
+    @Override
+    public void solve() {
+        finalMaze = solver.solve();
+    }
+}

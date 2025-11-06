@@ -71,6 +71,6 @@ public class GeneratorByPrim implements Generator {
             edges.remove(currentEdge);
         }
 
-        return new Maze(matrix);
+        return new Maze(matrix, rows, cols);
     }
 }

@@ -5,4 +5,4 @@ package academy.maze.dto;
  *
  * @param cells Массив ячеек лабиринта.
  */
-public record Maze(int [][] adjacencyMatrix) {}
+public record Maze(int [][] adjacencyMatrix, int initialRows, int initialCols) {}

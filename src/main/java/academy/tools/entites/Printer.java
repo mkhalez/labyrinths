@@ -1,4 +1,4 @@
-package academy.tools;
+package academy.tools.entites;
 
 public class Printer {
     public static void printing(String result) {

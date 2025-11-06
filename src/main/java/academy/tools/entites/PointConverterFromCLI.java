@@ -1,4 +1,4 @@
-package academy.tools;
+package academy.tools.entites;
 
 import academy.maze.dto.Point;
 import picocli.CommandLine;

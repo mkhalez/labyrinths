@@ -1,13 +1,9 @@
 package academy;
 
-import academy.generators.ControllerToGenerateImpl;
 import academy.generators.appconfig.AppConfigForGenerate;
-import academy.generators.interfaces.ControllerToGenerate;
-import academy.maze.dto.TypeOfSurfaces;
 import academy.solvers.appconfig.AppConfigForSolve;
-import academy.maze.dto.Point;
-import academy.tools.PointConverterFromCLI;
-import academy.tools.TypeOfSurfacesConverterFromCLI;
+import academy.workwithcli.GenerateCommand;
+import academy.workwithcli.SolverCommand;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectReader;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
@@ -75,22 +71,18 @@ public class Application implements Runnable {
         }
     }
 
-    private Object loadConfig(String configFileName) {
+    private Object loadConfig(String fileName) {
+        if(!fileName.endsWith(".yaml")) fileName += ".yaml";
+        File file = new File(fileName);
+        if(!file.exists()) return null;
         try {
-            var resource = getClass().getClassLoader().getResource("start/"+ configFileName);
-            if (resource == null) {
-                return null;
-            }
-
-            File configFile = new File(resource.getFile());
-
-            var map = YAML_READER.readValue(configFile, Map.class);
+            var map = YAML_READER.readValue(file, Map.class);
             if (map.containsKey("algorithm") && map.containsKey("width")
                 && map.containsKey("height") && map.containsKey("surface")) {
-                return YAML_READER.readValue(configFile, AppConfigForGenerate.class);
+                return YAML_READER.readValue(file, AppConfigForGenerate.class);
             } else if (map.containsKey("algorithm") && map.containsKey("start")
-                && map.containsKey("end") && map.containsKey("surface")) {
-                return YAML_READER.readValue(configFile, AppConfigForSolve.class);
+                && map.containsKey("end") && map.containsKey("surface") && map.containsKey("fileWithMaze")) {
+                return YAML_READER.readValue(file, AppConfigForSolve.class);
             }
             return null;
         } catch (IOException e) {
@@ -99,129 +91,3 @@ public class Application implements Runnable {
     }
 }
 
-@Command(
-    name = "generate",
-    description = "generate maze",
-    mixinStandardHelpOptions = true
-)
-class GenerateCommand implements Runnable {
-
-    private AppConfigForGenerate config;
-
-    public GenerateCommand() {}
-
-    public GenerateCommand(AppConfigForGenerate config) {
-        this.config = config;
-    }
-
-    @Option(names = {"--algorithm"},  required = true,
-        description = "algorithm to generate(prim, dfs)")
-    String algorithm;
-
-    @Option(
-        names = {"--width"}, required = true,
-        description = "width of matrix with sensitive space"
-    )
-    int width;
-
-    @Option(
-        names = {"--height"}, required = true,
-        description = "height of matrix with sensitive space"
-    )
-    int height;
-
-    @Option(
-        names = {"--output"}, description = "the name of the file to save the result to"
-    )
-    String output;
-
-    @Option(
-        names = {"--surface"}, required = true,
-        description = "type of surface to preset maze(ASCII, GREY_WALL)",
-        converter = {TypeOfSurfacesConverterFromCLI.class}
-    )
-    TypeOfSurfaces surface;
-
-    @Override
-    public void run() {
-        if(config == null) config = loadConfig();
-
-        ControllerToGenerate controller = new ControllerToGenerateImpl(config);
-        System.out.println(controller.execute());
-    }
-
-    private AppConfigForGenerate loadConfig() {
-        return new AppConfigForGenerate(algorithm, width, height, output, surface);
-    }
-}
-
-@Command(
-    name = "solve",
-    description = "find path in maze",
-    mixinStandardHelpOptions = true
-)
-class SolverCommand implements Runnable {
-    private AppConfigForSolve config;
-
-    public SolverCommand() {}
-
-    public SolverCommand(AppConfigForSolve config) {
-        this.config = config;
-    }
-
-    @Option(
-        names = {"--algorithm"},
-        required = true,
-        description = "algorithm to find path"
-    )
-    String algorithm;
-
-    @Option(
-        names = {"--file"},
-        required = true,
-        description = "file with maze"
-    )
-    String nameofFileWithMaze;
-
-    @Option(
-        names = {"--start"},
-        required = true,
-        description = "start point",
-        converter = {PointConverterFromCLI.class}
-    )
-    Point start;
-
-    @Option(
-        names = {"--end"},
-        required = true,
-        description = "finish point",
-        converter = {PointConverterFromCLI.class}
-    )
-    Point end;
-
-    @Option(
-        names = {"--output"},
-        description = "the name of the file to save the result to"
-    )
-    String output;
-
-    @Option(
-        names = {"--surface"}, required = true,
-        description = "type of surface to preset maze(ASCII, GREY_WALL)",
-        converter = {TypeOfSurfacesConverterFromCLI.class}
-    )
-    TypeOfSurfaces surface;
-
-    private AppConfigForSolve loadConfig() {
-        return new AppConfigForSolve(algorithm, nameofFileWithMaze, start, end, output, surface);
-    }
-
-    @Override
-    public void run() {
-        if(config == null) config = loadConfig();
-
-        System.out.println("solve of us");
-        System.out.println(config);
-    }
-
-}

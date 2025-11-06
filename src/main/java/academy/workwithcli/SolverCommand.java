@@ -2,9 +2,10 @@ package academy.workwithcli;
 
 import academy.maze.dto.Point;
 import academy.maze.dto.TypeOfSurfaces;
+import academy.solvers.ControllerToSolveImpl;
 import academy.solvers.appconfig.AppConfigForSolve;
-import academy.tools.PointConverterFromCLI;
-import academy.tools.TypeOfSurfacesConverterFromCLI;
+import academy.tools.entites.PointConverterFromCLI;
+import academy.tools.entites.TypeOfSurfacesConverterFromCLI;
 import picocli.CommandLine;
 
 @CommandLine.Command(
@@ -12,7 +13,7 @@ import picocli.CommandLine;
     description = "find path in maze",
     mixinStandardHelpOptions = true
 )
-class SolverCommand implements Runnable {
+public class SolverCommand implements Runnable {
     private AppConfigForSolve config;
 
     public SolverCommand() {
@@ -59,7 +60,8 @@ class SolverCommand implements Runnable {
     String output;
 
     @CommandLine.Option(
-        names = {"--surface"}, required = true,
+        names = {"--surface"},
+        required = true,
         description = "type of surface to preset maze(ASCII, GREY_WALL)",
         converter = {TypeOfSurfacesConverterFromCLI.class}
     )
@@ -73,8 +75,8 @@ class SolverCommand implements Runnable {
     public void run() {
         if (config == null) config = loadConfig();
 
-        System.out.println("solve of us");
-        System.out.println(config);
+        ControllerToSolveImpl controller = new ControllerToSolveImpl(config);
+        System.out.println(controller.execute());
     }
 
 }

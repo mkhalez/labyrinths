@@ -1,5 +1,5 @@
 algorithm: prim
-width: 20
-height: 20
-output: generated_maze.txt
+width: 5
+height: 5
 surface: GRAY_WALL
+output: result.txt
