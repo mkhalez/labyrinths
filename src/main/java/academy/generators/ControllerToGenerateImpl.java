@@ -2,6 +2,8 @@ package academy.generators;
 
 import academy.generators.algoforgenerate.GeneratorByDFS;
 import academy.generators.algoforgenerate.GeneratorByPrim;
+import academy.generators.algoforgenerate.GeneratorLoopFromTree;
+import academy.generators.algoforgenerate.GeneratorLoopFromTreeWithRelief;
 import academy.generators.appconfig.AppConfigForGenerate;
 import academy.generators.interfaces.ControllerToGenerate;
 import academy.generators.interfaces.Generator;
@@ -34,6 +36,12 @@ public class ControllerToGenerateImpl implements ControllerToGenerate {
                 break;
             case "dfs":
                 generator = new GeneratorByDFS(config.height(), config.width());
+                break;
+            case "mazewithloop":
+                generator = new GeneratorLoopFromTree(config.height(), config.width());
+                break;
+            case "mazewithloopandrelief":
+                generator = new GeneratorLoopFromTreeWithRelief(config.height(), config.width());
                 break;
             default:
                 return false;

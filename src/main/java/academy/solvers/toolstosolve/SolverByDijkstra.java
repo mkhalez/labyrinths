@@ -27,8 +27,8 @@ public class SolverByDijkstra implements Solver {
 
     @Override
     public Path solve(Point start, Point end) {
-        int numberOfStart = start.x() * rows + start.y();
-        int finishVertex = end.x() * rows + end.y();
+        int numberOfStart = start.x() * cols + start.y();
+        int finishVertex = end.x() * cols + end.y();
         int[] path = new int[totalNumber];
         Vertex[] vertexes = new Vertex[totalNumber];
 

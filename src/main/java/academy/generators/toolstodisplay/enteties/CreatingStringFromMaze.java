@@ -3,7 +3,8 @@ package academy.generators.toolstodisplay.enteties;
 import academy.maze.dto.Maze;
 
 public class CreatingStringFromMaze {
-    public static String create(Maze maze, String surface, String space) {
+    public static String create(Maze maze, String surface,
+                                String space, String booster, String barrier) {
         int rows = maze.initialRows();
         int cols = maze.initialCols();
         StringBuilder result = new StringBuilder(surface.repeat(cols * 2 + 1) + "\n");
@@ -28,9 +29,24 @@ public class CreatingStringFromMaze {
                         }
                         int upperIndexInMatrix = i * cols + indexOfCellToCompare;
                         int lowerIndexInMatrix = (i + 1) * cols + indexOfCellToCompare;
-                        if(maze.adjacencyMatrix()[upperIndexInMatrix][lowerIndexInMatrix] == 1)
-                            result.append(space);
-                        else result.append(surface);
+                        switch (maze.adjacencyMatrix()[upperIndexInMatrix][lowerIndexInMatrix]) {
+                            case 0:
+                                result.append(surface);
+                                break;
+
+                            case 1:
+                            case 5:
+                                result.append(space);
+                                break;
+
+                            case 3:
+                                result.append(booster);
+                                break;
+
+                            case 7:
+                                result.append(barrier);
+                                break;
+                        }
                         indexOfCellToCompare++;
                     }
                     result.append(surface).append("\n");
@@ -45,7 +61,16 @@ public class CreatingStringFromMaze {
                         break;
 
                     case 1:
+                    case 5:
                         result.append(space);
+                        break;
+
+                    case 3:
+                        result.append(booster);
+                        break;
+
+                    case 7:
+                        result.append(barrier);
                         break;
                 }
             }

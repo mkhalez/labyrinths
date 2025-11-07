@@ -1,5 +1,5 @@
-algorithm: dfs
-width: 4
-height: 4
+algorithm: prim
+width: 6
+height: 6
 surface: GRAY_WALL
-output: result.txt
+output: result2.txt

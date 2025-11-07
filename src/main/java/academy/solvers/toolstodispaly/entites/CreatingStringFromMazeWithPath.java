@@ -44,7 +44,9 @@ public class CreatingStringFromMazeWithPath {
                         }
                         int upperIndexInMatrix = i * cols + indexOfCellToCompare;
                         int lowerIndexInMatrix = (i + 1) * cols + indexOfCellToCompare;
-                        if(maze.adjacencyMatrix()[upperIndexInMatrix][lowerIndexInMatrix] == 1) {
+                        if(maze.adjacencyMatrix()[upperIndexInMatrix][lowerIndexInMatrix] == 0) {
+                            result.append(surface);
+                        } else {
                             if(path.containsInEdges(new Edge(upperIndexInMatrix, lowerIndexInMatrix)))
                             {
                                 result.append(symbolOfPath);
@@ -52,9 +54,7 @@ public class CreatingStringFromMazeWithPath {
                             {
                                 result.append(space);
                             }
-
                         }
-                        else result.append(surface);
                         indexOfCellToCompare++;
                     }
                     result.append(surface).append("\n");
@@ -72,6 +72,9 @@ public class CreatingStringFromMazeWithPath {
                         break;
 
                     case 1:
+                    case 3:
+                    case 5:
+                    case 7:
                         result.append(space);
                         break;
                     case 2:

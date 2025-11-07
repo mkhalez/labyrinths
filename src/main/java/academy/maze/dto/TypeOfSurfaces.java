@@ -1,9 +1,12 @@
 package academy.maze.dto;
 
 public enum TypeOfSurfaces {
-    ASCII ("#", " ", "*", "$", "."),
+    ASCII ("#", " ", "*", "$",
+        ".", "0", "%"),
+
     GRAY_WALL ("\uD83C\uDF33", "\u3000",
-        "\uD83E\uDDCD", "❌", "\uD83D\uDFE4");
+        "\uD83E\uDDCD", "❌", "\uD83D\uDFE4",
+        "\uD83E\uDE99", "\uD83D\uDEA7");
 
     private final String surface;
     private final String space;
@@ -11,13 +14,19 @@ public enum TypeOfSurfaces {
     private final String endPoint;
     private final String symbolOfPath;
 
+    private final String barrier;
+    private final String booster;
+
     TypeOfSurfaces(String surface, String space, String startPoint,
-                   String endPoint, String symbolOfPath) {
+                   String endPoint, String symbolOfPath,
+                   String booster, String barrier) {
         this.surface = surface;
         this.space = space;
         this.startPoint = startPoint;
         this.endPoint = endPoint;
         this.symbolOfPath = symbolOfPath;
+        this.booster = booster;
+        this.barrier = barrier;
     }
 
     public String getSurface() {
@@ -38,6 +47,14 @@ public enum TypeOfSurfaces {
 
     public String getSymbolOfPath() {
         return symbolOfPath;
+    }
+
+    public String getBarrier() {
+        return barrier;
+    }
+
+    public String getBooster() {
+        return booster;
     }
 
     public static TypeOfSurfaces fromString(String name) {
