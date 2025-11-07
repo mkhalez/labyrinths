@@ -1,7 +1,6 @@
 package academy.solvers;
 
 import academy.maze.dto.Path;
-import academy.maze.dto.Point;
 import academy.solvers.toolstodispaly.entites.DisplayInConsoleAfterSolve;
 import academy.solvers.toolstodispaly.entites.DisplayInFileAfterSolve;
 import academy.solvers.toolstodispaly.interfaces.OutputHandlerAfterSolve;
@@ -10,7 +9,7 @@ import academy.maze.dto.Maze;
 import academy.solvers.appconfig.AppConfigForSolve;
 import academy.solvers.interfaces.ControllerToSolve;
 import academy.solvers.interfaces.Solver;
-import academy.solvers.toolstosolve.SolverByAstar;
+import academy.solvers.toolstosolve.SolverByAStar;
 import academy.solvers.toolstosolve.SolverByDijkstra;
 import java.io.File;
 import java.io.FileWriter;
@@ -48,7 +47,8 @@ public class ControllerToSolveImpl implements ControllerToSolve {
                     startMaze.initialRows(), startMaze.initialCols());
                 break;
             case "astar":
-                solver = new SolverByAstar();
+                solver = new SolverByAStar(startMaze.adjacencyMatrix(),
+                    startMaze.initialRows(), startMaze.initialCols());
                 break;
             default:
                 return false;

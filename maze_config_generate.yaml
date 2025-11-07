@@ -1,5 +1,5 @@
 algorithm: prim
-width: 25
-height: 25
+width: 3
+height: 3
 surface: GRAY_WALL
 output: result.txt
