@@ -8,7 +8,7 @@ import academy.tools.entites.Printer;
 public class DisplayInConsoleAfterGenerate implements OutputHandlerAfterGenerate {
     @Override
     public void display(Maze maze, AppConfigForGenerate config) {
-        Printer.printing(CreatingStringFromMaze.display(maze,
+        Printer.printing(CreatingStringFromMaze.create(maze,
             config.surface().getSurface(), config.surface().getSpace()));
     }
 }

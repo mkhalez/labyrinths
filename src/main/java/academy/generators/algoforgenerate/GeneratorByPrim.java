@@ -1,12 +1,11 @@
 package academy.generators.algoforgenerate;
 
-import academy.generators.algoforgenerate.toolstogenerate.Edge;
+import academy.maze.dto.Edge;
 import academy.generators.interfaces.Generator;
 import academy.maze.dto.Maze;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Objects;
 import java.util.Random;
 import java.util.Set;
 

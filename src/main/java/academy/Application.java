@@ -72,6 +72,7 @@ public class Application implements Runnable {
     }
 
     private Object loadConfig(String fileName) {
+        if(fileName == null) return null;
         if(!fileName.endsWith(".yaml")) fileName += ".yaml";
         File file = new File(fileName);
         if(!file.exists()) return null;

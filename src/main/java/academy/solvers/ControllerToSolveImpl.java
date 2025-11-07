@@ -1,5 +1,7 @@
 package academy.solvers;
 
+import academy.maze.dto.Path;
+import academy.maze.dto.Point;
 import academy.solvers.toolstodispaly.entites.DisplayInConsoleAfterSolve;
 import academy.solvers.toolstodispaly.entites.DisplayInFileAfterSolve;
 import academy.solvers.toolstodispaly.interfaces.OutputHandlerAfterSolve;
@@ -17,8 +19,9 @@ import java.io.IOException;
 public class ControllerToSolveImpl implements ControllerToSolve {
     AppConfigForSolve config;
     private Solver solver;
+    private Maze startMaze;
     private OutputHandlerAfterSolve displayer;
-    private Maze finalMaze;
+    private Path path;
 
     public ControllerToSolveImpl(AppConfigForSolve config) {
         this.config = config;
@@ -26,17 +29,6 @@ public class ControllerToSolveImpl implements ControllerToSolve {
 
     @Override
     public boolean validate() {
-
-        switch (config.algorithm()) {
-            case "dijkstra":
-                solver = new SolverByDijkstra();
-                break;
-            case "astar":
-                solver = new SolverByAstar();
-                break;
-            default:
-                return false;
-        }
 
         if(!config.fileWithMaze().endsWith(".txt")) {
             config = new AppConfigForSolve(config.algorithm(),
@@ -47,8 +39,20 @@ public class ControllerToSolveImpl implements ControllerToSolve {
         File fileWithMaze = new File(config.fileWithMaze());
         if(!fileWithMaze.exists()) return false;
 
-        Maze startMaze = CreatingMazeFromFile.createMaze(config.fileWithMaze());
+        startMaze = CreatingMazeFromFile.createMaze(config.fileWithMaze());
         if(startMaze == null) return false;
+
+        switch (config.algorithm()) {
+            case "dijkstra":
+                solver = new SolverByDijkstra(startMaze.adjacencyMatrix(),
+                    startMaze.initialRows(), startMaze.initialCols());
+                break;
+            case "astar":
+                solver = new SolverByAstar();
+                break;
+            default:
+                return false;
+        }
 
         if(config.start().x() < 0 || config.start().x() > startMaze.initialRows() - 1 ||
             config.start().y() < 0 || config.start().y() > startMaze.initialCols() - 1 ||
@@ -85,11 +89,11 @@ public class ControllerToSolveImpl implements ControllerToSolve {
 
     @Override
     public void presentation() {
-        displayer.display(finalMaze, config);
+        displayer.display(startMaze, config, path);
     }
 
     @Override
     public void solve() {
-        finalMaze = solver.solve();
+        path = solver.solve(config.start(), config.end());
     }
 }

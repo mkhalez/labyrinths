@@ -10,7 +10,7 @@ import java.io.IOException;
 public class DisplayInFileAfterGenerate implements OutputHandlerAfterGenerate {
     @Override
     public void display(Maze maze, AppConfigForGenerate config) {
-        String result = CreatingStringFromMaze.display(maze,
+        String result = CreatingStringFromMaze.create(maze,
             config.surface().getSurface(), config.surface().getSpace());
 
         try(BufferedWriter writer = new BufferedWriter(new FileWriter(config.output(), false)))

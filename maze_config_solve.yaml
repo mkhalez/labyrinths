@@ -1,9 +1,9 @@
-algorithm: astar
+algorithm: dijkstra
 fileWithMaze: result
 start:
-  x: 1
-  y: 2
+  x: 2
+  y: 10
 end:
-  x: 3
-  y: 4
+  x: 49
+  y: 20
 surface: GRAY_WALL

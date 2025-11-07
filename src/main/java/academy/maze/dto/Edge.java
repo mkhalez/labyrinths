@@ -1,4 +1,4 @@
-package academy.generators.algoforgenerate.toolstogenerate;
+package academy.maze.dto;
 
 import java.util.Objects;
 

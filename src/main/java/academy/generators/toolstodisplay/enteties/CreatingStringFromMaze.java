@@ -3,7 +3,7 @@ package academy.generators.toolstodisplay.enteties;
 import academy.maze.dto.Maze;
 
 public class CreatingStringFromMaze {
-    public static String display(Maze maze, String surface, String space) {
+    public static String create(Maze maze, String surface, String space) {
         int rows = maze.initialRows();
         int cols = maze.initialCols();
         StringBuilder result = new StringBuilder(surface.repeat(cols * 2 + 1) + "\n");

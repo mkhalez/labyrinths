@@ -1,6 +1,6 @@
 package academy.generators.algoforgenerate;
 
-import academy.generators.algoforgenerate.toolstogenerate.Edge;
+import academy.maze.dto.Edge;
 import academy.generators.interfaces.Generator;
 import academy.maze.dto.Maze;
 import java.util.ArrayList;
