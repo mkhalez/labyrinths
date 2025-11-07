@@ -36,7 +36,8 @@ import picocli.CommandLine.Option;
     name = "app",
     mixinStandardHelpOptions = true,
     subcommands = {GenerateCommand.class, SolverCommand.class},
-    description = "generation of maze and solve"
+    description = "app to generate and solve maze",
+    version = "1.0.0"
 )
 public class Application implements Runnable {
     private static final Logger LOGGER = LoggerFactory.getLogger(Application.class);
@@ -45,7 +46,7 @@ public class Application implements Runnable {
 
     @Option(
             names = {"-c", "--config"},
-            description = "path to configuration YAML file")
+            description = "specify the configuration YAML file")
     private String configFileName;
 
     public static void main(String[] args) {
@@ -59,7 +60,7 @@ public class Application implements Runnable {
         Object config = loadConfig(configFileName);
         if(config == null) {
             System.out.println("this file is not exist or doesn't have all fields: chose generate or solve, " +
-                "or name of file which exist");
+                "or chose yaml file, which satisfies the requirements");
         }
         else if(config instanceof AppConfigForGenerate gConfig) {
             GenerateCommand generateCommand = new GenerateCommand(gConfig);

@@ -10,7 +10,8 @@ import picocli.CommandLine;
 @CommandLine.Command(
     name = "generate",
     description = "generate maze",
-    mixinStandardHelpOptions = true
+    mixinStandardHelpOptions = true,
+    version = "1.0.0"
 )
 public class GenerateCommand implements Runnable {
 
@@ -29,18 +30,22 @@ public class GenerateCommand implements Runnable {
 
     @CommandLine.Option(
         names = {"--width"}, required = true,
-        description = "width of matrix with sensitive space"
+        description = "the width of the maze matrix " +
+            "without corridors and walls"
     )
     int width;
 
     @CommandLine.Option(
         names = {"--height"}, required = true,
-        description = "height of matrix with sensitive space"
+        description = "the height of the maze matrix " +
+            "without corridors and walls"
     )
     int height;
 
     @CommandLine.Option(
-        names = {"--output"}, description = "the name of the file to save the result to"
+        names = {"--output"},
+        description = "the name of the file in which to " +
+            "display the result (optional)"
     )
     String output;
 
@@ -56,7 +61,10 @@ public class GenerateCommand implements Runnable {
         if (config == null) config = loadConfig();
 
         ControllerToGenerate controller = new ControllerToGenerateImpl(config);
-        System.out.println(controller.execute());
+        boolean resultOfWork = controller.execute();
+        if(resultOfWork) System.out.println("everything was successful");
+        else System.out.println("the entered data is incorrect");
+
     }
 
     private AppConfigForGenerate loadConfig() {

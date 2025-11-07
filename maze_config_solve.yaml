@@ -1,10 +1,10 @@
-algorithm: astar
+algorithm: dijkstra
 fileWithMaze: result
 start:
-  x: 0
-  y: 0
+  x: 1
+  y: 1
 end:
-  x: 0
-  y: 2
+  x: 3
+  y: 3
 surface: GRAY_WALL
 output: result_solver

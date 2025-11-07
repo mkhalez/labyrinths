@@ -11,7 +11,8 @@ import picocli.CommandLine;
 @CommandLine.Command(
     name = "solve",
     description = "find path in maze",
-    mixinStandardHelpOptions = true
+    mixinStandardHelpOptions = true,
+    version = "1.0.0"
 )
 public class SolverCommand implements Runnable {
     private AppConfigForSolve config;
@@ -26,21 +27,23 @@ public class SolverCommand implements Runnable {
     @CommandLine.Option(
         names = {"--algorithm"},
         required = true,
-        description = "algorithm to find path"
+        description = "algorithm to find path(dijkstra, astar)"
     )
     String algorithm;
 
     @CommandLine.Option(
         names = {"--file"},
         required = true,
-        description = "file with maze"
+        description = "txt file with maze"
     )
     String nameofFileWithMaze;
 
     @CommandLine.Option(
         names = {"--start"},
         required = true,
-        description = "start point",
+        description = "start point, which is " +
+            "located in the matrix " +
+            "without corridors and walls",
         converter = {PointConverterFromCLI.class}
     )
     Point start;
@@ -48,21 +51,24 @@ public class SolverCommand implements Runnable {
     @CommandLine.Option(
         names = {"--end"},
         required = true,
-        description = "finish point",
+        description = "finish point, which is " +
+            "located in the matrix " +
+            "without corridors and walls",
         converter = {PointConverterFromCLI.class}
     )
     Point end;
 
     @CommandLine.Option(
         names = {"--output"},
-        description = "the name of the file to save the result to"
+        description = "the name of the file in which to " +
+            "display the result (optional)"
     )
     String output;
 
     @CommandLine.Option(
         names = {"--surface"},
         required = true,
-        description = "type of surface to preset maze(ASCII, GREY_WALL)",
+        description = "type of surface to show maze(ASCII, GREY_WALL)",
         converter = {TypeOfSurfacesConverterFromCLI.class}
     )
     TypeOfSurfaces surface;
@@ -76,7 +82,9 @@ public class SolverCommand implements Runnable {
         if (config == null) config = loadConfig();
 
         ControllerToSolveImpl controller = new ControllerToSolveImpl(config);
-        System.out.println(controller.execute());
+        boolean resultOfWork = controller.execute();
+        if(resultOfWork) System.out.println("everything was successful");
+        else System.out.println("the entered data is incorrect");
     }
 
 }
