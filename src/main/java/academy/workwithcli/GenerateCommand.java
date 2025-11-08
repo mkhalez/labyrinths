@@ -25,7 +25,7 @@ public class GenerateCommand implements Runnable {
     }
 
     @CommandLine.Option(names = {"--algorithm"}, required = true,
-        description = "algorithm to generate(prim, dfs)")
+        description = "algorithm to generate(prim, dfs, mazewithloop, mazewithloopandrelief)")
     String algorithm;
 
     @CommandLine.Option(

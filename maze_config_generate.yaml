@@ -1,5 +1,5 @@
-algorithm: prim
-width: 6
-height: 6
+algorithm: mazewithloopandrelief
+width: 8
+height: 8
 surface: GRAY_WALL
-output: result2.txt
+output: result3.txt
