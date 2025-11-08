@@ -1,21 +1,34 @@
 package academy.workwithcli;
 
+import academy.generators.ControllerToGenerateImpl;
+import academy.generators.appconfig.AppConfigForGenerate;
+import academy.generators.interfaces.ControllerToGenerate;
+import academy.solvers.interfaces.ControllerToSolve;
 import academy.tools.entites.dto.Point;
 import academy.tools.entites.dto.TypeOfSurfaces;
 import academy.solvers.ControllerToSolveImpl;
 import academy.solvers.appconfig.AppConfigForSolve;
 import academy.tools.entites.makers.PointConverterFromCLI;
 import academy.tools.entites.makers.TypeOfSurfacesConverterFromCLI;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.ObjectReader;
+import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 import picocli.CommandLine;
+import java.io.File;
+import java.io.IOException;
+import java.util.Map;
 
 @CommandLine.Command(
     name = "solve",
-    description = "find path in maze",
-    mixinStandardHelpOptions = true,
+    description = "Solve a maze with specified algorithm and points.",
     version = "1.0.0"
 )
 public class SolverCommand implements Runnable {
     private AppConfigForSolve config;
+    private static final ObjectReader YAML_READER =
+        new ObjectMapper(new YAMLFactory()).findAndRegisterModules().reader();
+    private Point start;
+    private Point end;
 
     public SolverCommand() {
     }
@@ -25,53 +38,52 @@ public class SolverCommand implements Runnable {
     }
 
     @CommandLine.Option(
-        names = {"--algorithm"},
-        required = true,
+        names = {"--algorithm", "-a"},
         description = "algorithm to find path(dijkstra, astar)"
     )
-    String algorithm;
+    private String algorithm;
 
     @CommandLine.Option(
-        names = {"--file"},
-        required = true,
+        names = {"--file", "-f"},
         description = "txt file with maze"
     )
-    String nameofFileWithMaze;
+    private String nameofFileWithMaze;
 
     @CommandLine.Option(
-        names = {"--start"},
-        required = true,
+        names = {"--start", "-s"},
         description = "start point, which is " +
             "located in the matrix " +
-            "without corridors and walls",
-        converter = {PointConverterFromCLI.class}
+            "without corridors and walls"
     )
-    Point start;
+    private String startPointString;
 
     @CommandLine.Option(
-        names = {"--end"},
-        required = true,
+        names = {"--end", "-e"},
         description = "finish point, which is " +
             "located in the matrix " +
-            "without corridors and walls",
-        converter = {PointConverterFromCLI.class}
+            "without corridors and walls"
     )
-    Point end;
+    private String endPointString;
 
     @CommandLine.Option(
-        names = {"--output"},
+        names = {"--output", "-o"},
         description = "the name of the file in which to " +
             "display the result (optional)"
     )
-    String output;
+    private String output;
 
     @CommandLine.Option(
         names = {"--surface"},
-        required = true,
         description = "type of surface to show maze(ASCII, GREY_WALL)",
         converter = {TypeOfSurfacesConverterFromCLI.class}
     )
-    TypeOfSurfaces surface;
+    private TypeOfSurfaces surface;
+
+    @CommandLine.Option(
+        names = {"--config", "-c"},
+        description = "YAML configuration file for generation"
+    )
+    private String configFileName;
 
     private AppConfigForSolve loadConfig() {
         return new AppConfigForSolve(algorithm, nameofFileWithMaze, start, end, output, surface);
@@ -79,12 +91,40 @@ public class SolverCommand implements Runnable {
 
     @Override
     public void run() {
-        if (config == null) config = loadConfig();
+        try {
+            start = new PointConverterFromCLI().convert(startPointString);
+            end = new PointConverterFromCLI().convert(endPointString);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+            return;
+        }
+        boolean successfulOperationOfYAML = true;
+        if(configFileName != null) {
+            if(!configFileName.endsWith(".yaml")) configFileName += ".yaml";
+            File file = new File(configFileName);
+            if(!file.exists()) successfulOperationOfYAML = false;
+            try {
+                var map = YAML_READER.readValue(file, Map.class);
+                if (!map.containsKey("algorithm") ||! map.containsKey("start")
+                    || !map.containsKey("end") || !map.containsKey("surface")
+                    || !map.containsKey("fileWithMaze")){
+                    successfulOperationOfYAML = false;
+                } else {
+                    config = YAML_READER.readValue(file, AppConfigForSolve.class);
+                }
+            } catch (IOException e) {
+                successfulOperationOfYAML = false;
+            }
+        }
+        if (!successfulOperationOfYAML && configFileName != null) {
+            System.out.println("invalid YAML config");
+            return;
+        } else if (configFileName == null) {
+            config = loadConfig();
+        }
 
-        ControllerToSolveImpl controller = new ControllerToSolveImpl(config);
-        boolean resultOfWork = controller.execute();
-        if(resultOfWork) System.out.println("everything was successful");
-        else System.out.println("the entered data is incorrect");
+       ControllerToSolve controller = new ControllerToSolveImpl(config);
+        controller.execute();
     }
 
 }

@@ -1,8 +1,8 @@
 package academy.tools.entites.dto;
 
 public enum TypeOfSurfaces {
-    ASCII ("#", " ", "*", "$",
-        ".", "0", "%"),
+    ASCII ("#", " ", "O", "X",
+        ".", "*", "%"),
 
     GRAY_WALL ("\uD83C\uDF33", "\u3000",
         "\uD83E\uDDCD", "❌", "\uD83D\uDFE4",

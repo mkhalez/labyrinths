@@ -33,21 +33,16 @@ import picocli.CommandLine.Option;
  */
 
 @Command(
-    name = "app",
+    name = "maze-app",
     mixinStandardHelpOptions = true,
     subcommands = {GenerateCommand.class, SolverCommand.class},
-    description = "app to generate and solve maze",
+    description = "Maze generator and solver CLI application.",
     version = "1.0.0"
 )
 public class Application implements Runnable {
     private static final Logger LOGGER = LoggerFactory.getLogger(Application.class);
     private static final ObjectReader YAML_READER =
             new ObjectMapper(new YAMLFactory()).findAndRegisterModules().reader();
-
-    @Option(
-            names = {"-c", "--config"},
-            description = "specify the configuration YAML file")
-    private String configFileName;
 
     public static void main(String[] args) {
         int exitCode = new CommandLine(new Application()).execute(args);
@@ -56,40 +51,7 @@ public class Application implements Runnable {
 
     @Override
     public void run() {
-
-        Object config = loadConfig(configFileName);
-        if(config == null) {
-            System.out.println("this file is not exist or doesn't have all fields: chose generate or solve, " +
-                "or chose yaml file, which satisfies the requirements");
-        }
-        else if(config instanceof AppConfigForGenerate gConfig) {
-            GenerateCommand generateCommand = new GenerateCommand(gConfig);
-            generateCommand.run();
-        } else {
-            AppConfigForSolve sConfig = (AppConfigForSolve)config;
-            SolverCommand solverCommand = new SolverCommand(sConfig);
-            solverCommand.run();
-        }
-    }
-
-    private Object loadConfig(String fileName) {
-        if(fileName == null) return null;
-        if(!fileName.endsWith(".yaml")) fileName += ".yaml";
-        File file = new File(fileName);
-        if(!file.exists()) return null;
-        try {
-            var map = YAML_READER.readValue(file, Map.class);
-            if (map.containsKey("algorithm") && map.containsKey("width")
-                && map.containsKey("height") && map.containsKey("surface")) {
-                return YAML_READER.readValue(file, AppConfigForGenerate.class);
-            } else if (map.containsKey("algorithm") && map.containsKey("start")
-                && map.containsKey("end") && map.containsKey("surface") && map.containsKey("fileWithMaze")) {
-                return YAML_READER.readValue(file, AppConfigForSolve.class);
-            }
-            return null;
-        } catch (IOException e) {
-            return null;
-        }
+        System.out.println("Use one of the subcommands: generate or solve");
     }
 }
 

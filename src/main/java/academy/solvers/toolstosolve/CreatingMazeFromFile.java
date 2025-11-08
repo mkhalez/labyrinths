@@ -25,7 +25,7 @@ public class CreatingMazeFromFile {
                 int[] symbols = s.codePoints().toArray();
                 for(int i = 0; i < symbols.length; i++) {
                     int symbol = symbols[i];
-                    if(symbol == '0' || symbol == '%' ||
+                    if(symbol == '*' || symbol == '%' ||
                         symbol == CONSTRUCTION_SIGN ||
                         symbol == COIN) {
                         withAdditionalElement = true;
@@ -89,7 +89,7 @@ public class CreatingMazeFromFile {
         } else if(symbol == ' ') {
             matrix[index][index + shift] = 1;
             matrix[index + shift][index] = 1;
-        } else if(symbol == '0' || symbol == COIN) {
+        } else if(symbol == '*' || symbol == COIN) {
             matrix[index][index + shift] = 3;
             matrix[index + shift][index] = 3;
         } else if(symbol == '%' || symbol == CONSTRUCTION_SIGN) {

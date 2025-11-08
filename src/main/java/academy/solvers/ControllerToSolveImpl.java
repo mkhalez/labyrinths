@@ -1,5 +1,6 @@
 package academy.solvers;
 
+import academy.generators.appconfig.AppConfigForGenerate;
 import academy.tools.entites.dto.Path;
 import academy.solvers.toolstodispaly.entites.DisplayInConsoleAfterSolve;
 import academy.solvers.toolstodispaly.entites.DisplayInFileAfterSolve;
@@ -11,6 +12,7 @@ import academy.solvers.interfaces.ControllerToSolve;
 import academy.solvers.interfaces.Solver;
 import academy.solvers.toolstosolve.SolverByAStar;
 import academy.solvers.toolstosolve.SolverByDijkstra;
+import academy.tools.entites.dto.TypeOfSurfaces;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -28,6 +30,10 @@ public class ControllerToSolveImpl implements ControllerToSolve {
 
     @Override
     public boolean validate() {
+
+        if(config.surface() == null)
+            config = new AppConfigForSolve(config.algorithm(), config.fileWithMaze(),
+                config.start(), config.end(), config.output(), TypeOfSurfaces.ASCII);
 
         if(!config.fileWithMaze().endsWith(".txt")) {
             config = new AppConfigForSolve(config.algorithm(),
@@ -71,20 +77,48 @@ public class ControllerToSolveImpl implements ControllerToSolve {
                 config.start(), config.end(), config.output() + ".txt", config.surface());
         }
 
-        try {
-            File fileToSave = new File(config.output());
-            if(!fileToSave.exists()) {
-                if (fileToSave.createNewFile()) displayer = new DisplayInFileAfterSolve();
-                else return false;
-            }
-            FileWriter writer = new FileWriter(config.output(), false);
-            writer.close();
-            displayer = new DisplayInFileAfterSolve();
-            return true;
+        File fileToSave = new File(config.output());
 
+        if(!fileToSave.exists()) {
+            try {
+                File parent = fileToSave.getParentFile();
+                if (parent != null && !parent.exists()) parent.mkdirs();
+
+                if (!fileToSave.createNewFile()) return false;
+
+            } catch (IOException e) {
+                return false;
+            }
+        }
+
+        try {
+            FileWriter writer = new FileWriter(fileToSave, false);
+            writer.close();
         } catch (IOException e) {
             return false;
         }
+
+        displayer = new DisplayInFileAfterSolve();
+
+        return true;
+//
+//
+//
+//
+//        try {
+//
+//            if(!fileToSave.exists()) {
+//                if (fileToSave.createNewFile()) displayer = new DisplayInFileAfterSolve();
+//                else return false;
+//            }
+//            FileWriter writer = new FileWriter(config.output(), false);
+//            writer.close();
+//            displayer = new DisplayInFileAfterSolve();
+//            return true;
+//
+//        } catch (IOException e) {
+//            return false;
+//        }
     }
 
     @Override

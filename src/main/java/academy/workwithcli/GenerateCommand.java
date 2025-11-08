@@ -3,67 +3,100 @@ package academy.workwithcli;
 import academy.generators.ControllerToGenerateImpl;
 import academy.generators.appconfig.AppConfigForGenerate;
 import academy.generators.interfaces.ControllerToGenerate;
+import academy.solvers.appconfig.AppConfigForSolve;
 import academy.tools.entites.dto.TypeOfSurfaces;
 import academy.tools.entites.makers.TypeOfSurfacesConverterFromCLI;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.ObjectReader;
+import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 import picocli.CommandLine;
+import java.io.File;
+import java.io.IOException;
+import java.util.Map;
 
 @CommandLine.Command(
     name = "generate",
-    description = "generate maze",
-    mixinStandardHelpOptions = true,
+    description = "Generate a maze with specified algorithm and dimensions.",
     version = "1.0.0"
 )
 public class GenerateCommand implements Runnable {
 
     private AppConfigForGenerate config;
+    private static final ObjectReader YAML_READER =
+        new ObjectMapper(new YAMLFactory()).findAndRegisterModules().reader();
 
-    public GenerateCommand() {
-    }
+    public GenerateCommand() { }
 
     public GenerateCommand(AppConfigForGenerate config) {
         this.config = config;
     }
 
-    @CommandLine.Option(names = {"--algorithm"}, required = true,
+    @CommandLine.Option(names = {"-a", "--algorithm"},
         description = "algorithm to generate(prim, dfs, mazewithloop, mazewithloopandrelief)")
-    String algorithm;
+    private String algorithm;
 
     @CommandLine.Option(
-        names = {"--width"}, required = true,
+        names = {"--width", "-w"},
         description = "the width of the maze matrix " +
             "without corridors and walls"
     )
-    int width;
+    private int width;
 
     @CommandLine.Option(
-        names = {"--height"}, required = true,
+        names = {"--height", "-h"},
         description = "the height of the maze matrix " +
             "without corridors and walls"
     )
-    int height;
+    private int height;
 
     @CommandLine.Option(
-        names = {"--output"},
+        names = {"--output", "-o"},
         description = "the name of the file in which to " +
             "display the result (optional)"
     )
-    String output;
+    private String output;
 
     @CommandLine.Option(
-        names = {"--surface"}, required = true,
+        names = {"--surface"},
         description = "type of surface to preset maze(ASCII, GRAY_WALL)",
         converter = {TypeOfSurfacesConverterFromCLI.class}
     )
-    TypeOfSurfaces surface;
+    private TypeOfSurfaces surface;
+
+    @CommandLine.Option(
+        names = {"--config"},
+        description = "YAML configuration file for generation"
+    )
+    private String configFileName;
 
     @Override
     public void run() {
-        if (config == null) config = loadConfig();
+        boolean successfulOperationOfYAML = true;
+        if(configFileName != null) {
+            if(!configFileName.endsWith(".yaml")) configFileName += ".yaml";
+            File file = new File(configFileName);
+            if(!file.exists()) successfulOperationOfYAML = false;
+            try {
+                var map = YAML_READER.readValue(file, Map.class);
+                if (!map.containsKey("algorithm") || !map.containsKey("width")
+                    || !map.containsKey("height") || !map.containsKey("surface")) {
+                    successfulOperationOfYAML = false;
+                } else {
+                    config = YAML_READER.readValue(file, AppConfigForGenerate.class);
+                }
+            } catch (IOException e) {
+                successfulOperationOfYAML = false;
+            }
+        }
+        if (!successfulOperationOfYAML && configFileName != null) {
+            System.out.println("invalid YAML config");
+            return;
+        } else if (configFileName == null) {
+            config = loadConfig();
+        }
 
         ControllerToGenerate controller = new ControllerToGenerateImpl(config);
-        boolean resultOfWork = controller.execute();
-        if(resultOfWork) System.out.println("everything was successful");
-        else System.out.println("the entered data is incorrect");
+        controller.execute();
 
     }
 
