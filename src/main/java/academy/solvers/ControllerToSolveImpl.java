@@ -35,7 +35,8 @@ public class ControllerToSolveImpl implements ControllerToSolve {
             config = new AppConfigForSolve(config.algorithm(), config.fileWithMaze(),
                 config.start(), config.end(), config.output(), TypeOfSurfaces.ASCII);
 
-        if(!config.fileWithMaze().endsWith(".txt")) {
+        if(config.fileWithMaze() == null) return false;
+        if(!config.fileWithMaze().endsWith(".txt") ) {
             config = new AppConfigForSolve(config.algorithm(),
                 config.fileWithMaze() + ".txt", config.start(),
                 config.end(), config.output(), config.surface());
@@ -101,24 +102,7 @@ public class ControllerToSolveImpl implements ControllerToSolve {
         displayer = new DisplayInFileAfterSolve();
 
         return true;
-//
-//
-//
-//
-//        try {
-//
-//            if(!fileToSave.exists()) {
-//                if (fileToSave.createNewFile()) displayer = new DisplayInFileAfterSolve();
-//                else return false;
-//            }
-//            FileWriter writer = new FileWriter(config.output(), false);
-//            writer.close();
-//            displayer = new DisplayInFileAfterSolve();
-//            return true;
-//
-//        } catch (IOException e) {
-//            return false;
-//        }
+
     }
 
     @Override
