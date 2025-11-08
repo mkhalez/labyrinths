@@ -4,6 +4,11 @@ import academy.generators.interfaces.Generator;
 import academy.tools.entites.dto.Maze;
 import java.util.Random;
 
+/**
+ * Алгоритм сперва создает идеальный лабиринт, затем изменяет веса ребер со значением 1 на 5,
+ * это значение прохода, затем делает его не идеальным добавляя пустоты(ребро 5), бустеры(3),
+ * преграды(7), тем самым может получиться что визуально самый короткий путь не будет самым коротким в графе
+ */
 public class GeneratorLoopFromTreeWithRelief implements Generator{
     private final int rows;
     private final int cols;

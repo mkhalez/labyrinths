@@ -2,6 +2,9 @@ package academy.generators.toolstodisplay.enteties;
 
 import academy.tools.entites.dto.Maze;
 
+/**
+ * Создает строку для последующего вывода в консоль или записи в файл
+ */
 public class CreatingStringFromMaze {
     public static String create(Maze maze, String surface,
                                 String space, String booster, String barrier) {

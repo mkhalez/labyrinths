@@ -4,6 +4,9 @@ import academy.tools.entites.dto.Edge;
 import academy.tools.entites.dto.Maze;
 import academy.tools.entites.dto.Path;
 
+/**
+ * Создает строку по матрице смежности решенного лабиринта с путем
+ */
 public class CreatingStringFromMazeWithPath {
     public static String create(Maze maze, Path path, String surface, String space,
                                 String startPoint, String endPoint, String symbolOfPath) {

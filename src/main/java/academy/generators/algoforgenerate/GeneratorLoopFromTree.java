@@ -4,6 +4,12 @@ import academy.generators.interfaces.Generator;
 import academy.tools.entites.dto.Maze;
 import java.util.Random;
 
+/**
+ * Генерация не идеального лабиринта в котором могут быть несколько путей до одной вершины
+ * сначала с помощью Прима создаем идеальный лабиринт, а потом произвольно удаляем стенки.
+ * Количество удаленных стенок от 0 до 0.8 * количество строк * количество столбцов матрицы,
+ * без коридоров и стен.
+ */
 public class GeneratorLoopFromTree implements Generator {
     private final int rows;
     private final int cols;

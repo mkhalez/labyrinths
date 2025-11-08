@@ -86,20 +86,6 @@ public class ControllerToGenerateImpl implements ControllerToGenerate {
         displayer = new DisplayInFileAfterGenerate();
         return true;
 
-//        try {
-//
-//            if(!fileToSave.exists()) {
-//                if (fileToSave.createNewFile()) displayer = new DisplayInFileAfterGenerate();
-//                else return false;
-//            }
-//            FileWriter writer = new FileWriter(config.output(), false);
-//            writer.close();
-//            displayer = new DisplayInFileAfterGenerate();
-//            return true;
-//
-//        } catch (IOException e) {
-//            return false;
-//        }
     }
 
     @Override

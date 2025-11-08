@@ -18,6 +18,9 @@ import java.io.File;
 import java.io.IOException;
 import java.util.Map;
 
+/**
+ * Обработчик аргументов командной строки при указании подкоманды решения
+ */
 @CommandLine.Command(
     name = "solve",
     description = "Solve a maze with specified algorithm and points.",

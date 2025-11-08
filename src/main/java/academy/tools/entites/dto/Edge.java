@@ -2,6 +2,11 @@ package academy.tools.entites.dto;
 
 import java.util.Objects;
 
+/**
+ * Сущность ребро, соединяющее две вершины
+ * @param oneVertex первая вершина
+ * @param twoVertex вторая вершина
+ */
 public record Edge(int oneVertex, int twoVertex) {
 
     @Override

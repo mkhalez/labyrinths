@@ -2,7 +2,9 @@ package academy.generators.interfaces;
 
 import academy.tools.entites.dto.Maze;
 
-/** Генератор лабиринта */
+/** Генератор лабиринта
+ * createGridMatrix создает матрицу смежности grid-решетки
+ * */
 public interface Generator {
     Maze generate();
 

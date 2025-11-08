@@ -14,6 +14,9 @@ import java.io.File;
 import java.io.IOException;
 import java.util.Map;
 
+/**
+ * Обработчик аргументов командной строки при указании подкоманды генерации
+ */
 @CommandLine.Command(
     name = "generate",
     description = "Generate a maze with specified algorithm and dimensions.",
@@ -38,14 +41,14 @@ public class GenerateCommand implements Runnable {
     @CommandLine.Option(
         names = {"--width", "-w"},
         description = "the width of the maze matrix " +
-            "without corridors and walls"
+            "without corridors and walls <=75"
     )
     private int width;
 
     @CommandLine.Option(
         names = {"--height", "-h"},
         description = "the height of the maze matrix " +
-            "without corridors and walls"
+            "without corridors and walls <=75"
     )
     private int height;
 

@@ -5,6 +5,10 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 
+/**
+ * Парсит файл, чтобы создать матрицу смежности лабиринта содержащегося в файле
+ * определяет с какими поверхностями работает и есть ли в них преграды и бустеры
+ */
 public class CreatingMazeFromFile {
     private static final int CONSTRUCTION_SIGN = 0x1F6A7;
     private static final int COIN = 0x1FA99;
