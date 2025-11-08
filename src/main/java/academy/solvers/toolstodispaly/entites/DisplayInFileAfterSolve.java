@@ -19,7 +19,7 @@ public class DisplayInFileAfterSolve implements OutputHandlerAfterSolve {
         try(BufferedWriter writer = new BufferedWriter(new FileWriter(config.output(), false)))
         {
             writer.write(result);
-        } catch (IOException _) {
+        } catch (IOException e) {
 
         }
     }

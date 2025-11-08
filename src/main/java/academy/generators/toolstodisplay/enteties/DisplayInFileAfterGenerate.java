@@ -17,7 +17,7 @@ public class DisplayInFileAfterGenerate implements OutputHandlerAfterGenerate {
         try(BufferedWriter writer = new BufferedWriter(new FileWriter(config.output(), false)))
         {
             writer.write(result);
-        } catch (IOException _) {
+        } catch (IOException e) {
 
         }
     }
