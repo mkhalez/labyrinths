@@ -7,9 +7,9 @@ import academy.generators.algoforgenerate.GeneratorLoopFromTreeWithRelief;
 import academy.generators.appconfig.AppConfigForGenerate;
 import academy.generators.interfaces.ControllerToGenerate;
 import academy.generators.interfaces.Generator;
-import academy.generators.toolstodisplay.interfaces.OutputHandlerAfterGenerate;
 import academy.generators.toolstodisplay.enteties.DisplayInConsoleAfterGenerate;
 import academy.generators.toolstodisplay.enteties.DisplayInFileAfterGenerate;
+import academy.generators.toolstodisplay.interfaces.OutputHandlerAfterGenerate;
 import academy.tools.entites.dto.Maze;
 import academy.tools.entites.dto.TypeOfSurfaces;
 import java.io.File;
@@ -28,14 +28,13 @@ public class ControllerToGenerateImpl implements ControllerToGenerate {
 
     @Override
     public boolean validate() {
-        if(config.surface() == null)
-            config = new AppConfigForGenerate(config.algorithm(),
-                config.width(), config.height(), config.output(), TypeOfSurfaces.ASCII);
+        if (config.surface() == null)
+            config = new AppConfigForGenerate(
+                    config.algorithm(), config.width(), config.height(), config.output(), TypeOfSurfaces.ASCII);
 
-        if(config.width() < 1 || config.width() > 75 ||
-            config.height() < 1 || config.height() > 75) return false;
+        if (config.width() < 1 || config.width() > 75 || config.height() < 1 || config.height() > 75) return false;
 
-        switch (config.algorithm()){
+        switch (config.algorithm()) {
             case "prim":
                 generator = new GeneratorByPrim(config.height(), config.width());
                 break;
@@ -52,19 +51,19 @@ public class ControllerToGenerateImpl implements ControllerToGenerate {
                 return false;
         }
 
-        if(config.output() == null) {
+        if (config.output() == null) {
             displayer = new DisplayInConsoleAfterGenerate();
             return true;
         }
 
-        if(!config.output().endsWith(".txt")) {
-            config = new AppConfigForGenerate(config.algorithm(),
-                config.width(), config.height(), config.output() + ".txt", config.surface());
+        if (!config.output().endsWith(".txt")) {
+            config = new AppConfigForGenerate(
+                    config.algorithm(), config.width(), config.height(), config.output() + ".txt", config.surface());
         }
 
         File fileToSave = new File(config.output());
 
-        if(!fileToSave.exists()) {
+        if (!fileToSave.exists()) {
             try {
                 File parent = fileToSave.getParentFile();
                 if (parent != null && !parent.exists()) parent.mkdirs();
@@ -85,7 +84,6 @@ public class ControllerToGenerateImpl implements ControllerToGenerate {
 
         displayer = new DisplayInFileAfterGenerate();
         return true;
-
     }
 
     @Override
@@ -97,5 +95,4 @@ public class ControllerToGenerateImpl implements ControllerToGenerate {
     public void presentation() {
         displayer.display(maze, config);
     }
-
 }

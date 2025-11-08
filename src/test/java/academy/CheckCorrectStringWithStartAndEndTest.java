@@ -1,5 +1,7 @@
 package academy;
 
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import academy.solvers.interfaces.Solver;
 import academy.solvers.toolstodispaly.entites.CreatingStringFromMazeWithPath;
 import academy.solvers.toolstosolve.CreatingMazeFromFile;
@@ -9,16 +11,15 @@ import academy.tools.entites.dto.Maze;
 import academy.tools.entites.dto.Path;
 import academy.tools.entites.dto.Point;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class CheckCorrectStringWithStartAndEndTest {
     @Test
     void threeByThreeWithASCIIByDijkstra() {
         // Arrange
         String path = CreatingMazeFromFile.class
-            .getClassLoader()
-            .getResource("test_cases/test_result3_2.txt")
-            .getPath();
+                .getClassLoader()
+                .getResource("test_cases/test_result3_2.txt")
+                .getPath();
 
         Maze maze = CreatingMazeFromFile.createMaze(path);
         Solver solver = new SolverByDijkstra(maze.adjacencyMatrix(), maze.initialRows(), maze.initialCols());
@@ -28,19 +29,9 @@ public class CheckCorrectStringWithStartAndEndTest {
         // Act
 
         Path pathOfSolving = solver.solve(start, end);
-        String result = CreatingStringFromMazeWithPath.create(maze,
-            pathOfSolving, "#", " ",
-            "O", "X",
-            ".");
+        String result = CreatingStringFromMazeWithPath.create(maze, pathOfSolving, "#", " ", "O", "X", ".");
 
-        String answer =
-            "#######\n" +
-            "#   #O#\n" +
-            "### #.#\n" +
-            "#    .#\n" +
-            "### #.#\n" +
-            "#   #X#\n" +
-            "#######\n";
+        String answer = "#######\n" + "#   #O#\n" + "### #.#\n" + "#    .#\n" + "### #.#\n" + "#   #X#\n" + "#######\n";
 
         // Assert
         assertTrue(result.equals(answer));
@@ -50,9 +41,9 @@ public class CheckCorrectStringWithStartAndEndTest {
     void threeByTwoWithUnicodeByAstar() {
         // Arrange
         String path = CreatingMazeFromFile.class
-            .getClassLoader()
-            .getResource("test_cases/test_result3_1.txt")
-            .getPath();
+                .getClassLoader()
+                .getResource("test_cases/test_result3_1.txt")
+                .getPath();
 
         Maze maze = CreatingMazeFromFile.createMaze(path);
         Solver solver = new SolverByAStar(maze.adjacencyMatrix(), maze.initialRows(), maze.initialCols());
@@ -62,19 +53,16 @@ public class CheckCorrectStringWithStartAndEndTest {
         // Act
 
         Path pathOfSolving = solver.solve(start, end);
-        String result = CreatingStringFromMazeWithPath.create(maze,
-            pathOfSolving, "\uD83C\uDF33", "\u3000",
-            "\uD83E\uDDCD", "❌",
-            "\uD83D\uDFE4");
+        String result = CreatingStringFromMazeWithPath.create(
+                maze, pathOfSolving, "\uD83C\uDF33", "\u3000", "\uD83E\uDDCD", "❌", "\uD83D\uDFE4");
 
-        String answer = "" +
-            "\uD83C\uDF33\uD83C\uDF33\uD83C\uDF33\uD83C\uDF33\uD83C\uDF33\n" +
-            "\uD83C\uDF33\uD83E\uDDCD\uD83C\uDF33　\uD83C\uDF33\n" +
-            "\uD83C\uDF33\uD83D\uDFE4\uD83C\uDF33　\uD83C\uDF33\n" +
-            "\uD83C\uDF33\uD83D\uDFE4　　\uD83C\uDF33\n" +
-            "\uD83C\uDF33\uD83D\uDFE4\uD83C\uDF33　\uD83C\uDF33\n" +
-            "\uD83C\uDF33❌\uD83C\uDF33　\uD83C\uDF33\n" +
-            "\uD83C\uDF33\uD83C\uDF33\uD83C\uDF33\uD83C\uDF33\uD83C\uDF33\n";
+        String answer = "" + "\uD83C\uDF33\uD83C\uDF33\uD83C\uDF33\uD83C\uDF33\uD83C\uDF33\n"
+                + "\uD83C\uDF33\uD83E\uDDCD\uD83C\uDF33　\uD83C\uDF33\n"
+                + "\uD83C\uDF33\uD83D\uDFE4\uD83C\uDF33　\uD83C\uDF33\n"
+                + "\uD83C\uDF33\uD83D\uDFE4　　\uD83C\uDF33\n"
+                + "\uD83C\uDF33\uD83D\uDFE4\uD83C\uDF33　\uD83C\uDF33\n"
+                + "\uD83C\uDF33❌\uD83C\uDF33　\uD83C\uDF33\n"
+                + "\uD83C\uDF33\uD83C\uDF33\uD83C\uDF33\uD83C\uDF33\uD83C\uDF33\n";
 
         // Assert
         assertTrue(result.equals(answer));
@@ -84,9 +72,9 @@ public class CheckCorrectStringWithStartAndEndTest {
     void fourByFourWithASCIIByDijkstra() {
         // Arrange
         String path = CreatingMazeFromFile.class
-            .getClassLoader()
-            .getResource("test_cases/test_result3_3.txt")
-            .getPath();
+                .getClassLoader()
+                .getResource("test_cases/test_result3_3.txt")
+                .getPath();
 
         Maze maze = CreatingMazeFromFile.createMaze(path);
         Solver solver = new SolverByDijkstra(maze.adjacencyMatrix(), maze.initialRows(), maze.initialCols());
@@ -96,21 +84,16 @@ public class CheckCorrectStringWithStartAndEndTest {
         // Act
 
         Path pathOfSolving = solver.solve(start, end);
-        String result = CreatingStringFromMazeWithPath.create(maze,
-            pathOfSolving, "#", " ",
-            "O", "X",
-            ".");
+        String result = CreatingStringFromMazeWithPath.create(maze, pathOfSolving, "#", " ", "O", "X", ".");
 
-        String answer =
-            "#########\n" +
-            "# #     #\n" +
-            "# ### # #\n" +
-            "#  X..# #\n" +
-            "# # #.# #\n" +
-            "# # #.# #\n" +
-            "# # #.# #\n" +
-            "# # #O# #\n" +
-            "#########\n";
+        String answer = "#########\n" + "# #     #\n"
+                + "# ### # #\n"
+                + "#  X..# #\n"
+                + "# # #.# #\n"
+                + "# # #.# #\n"
+                + "# # #.# #\n"
+                + "# # #O# #\n"
+                + "#########\n";
 
         // Assert
         assertTrue(result.equals(answer));

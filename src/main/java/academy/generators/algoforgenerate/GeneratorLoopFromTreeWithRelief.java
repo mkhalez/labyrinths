@@ -5,11 +5,11 @@ import academy.tools.entites.dto.Maze;
 import java.util.Random;
 
 /**
- * Алгоритм сперва создает идеальный лабиринт, затем изменяет веса ребер со значением 1 на 5,
- * это значение прохода, затем делает его не идеальным добавляя пустоты(ребро 5), бустеры(3),
- * преграды(7), тем самым может получиться что визуально самый короткий путь не будет самым коротким в графе
+ * Алгоритм сперва создает идеальный лабиринт, затем изменяет веса ребер со значением 1 на 5, это значение прохода,
+ * затем делает его не идеальным добавляя пустоты(ребро 5), бустеры(3), преграды(7), тем самым может получиться что
+ * визуально самый короткий путь не будет самым коротким в графе
  */
-public class GeneratorLoopFromTreeWithRelief implements Generator{
+public class GeneratorLoopFromTreeWithRelief implements Generator {
     private final int rows;
     private final int cols;
 
@@ -22,15 +22,15 @@ public class GeneratorLoopFromTreeWithRelief implements Generator{
     public Maze generate() {
         Generator firtstGenerator = new GeneratorByPrim(rows, cols);
         Maze mazeToProcess = firtstGenerator.generate();
-        for(int i = 0; i < mazeToProcess.adjacencyMatrix().length; i++) {
-            for(int j = 0; j < mazeToProcess.adjacencyMatrix()[0].length; j++) {
-                if(mazeToProcess.adjacencyMatrix()[i][j] == 1) mazeToProcess.adjacencyMatrix()[i][j] = 5;
+        for (int i = 0; i < mazeToProcess.adjacencyMatrix().length; i++) {
+            for (int j = 0; j < mazeToProcess.adjacencyMatrix()[0].length; j++) {
+                if (mazeToProcess.adjacencyMatrix()[i][j] == 1) mazeToProcess.adjacencyMatrix()[i][j] = 5;
             }
         }
         int totalNumber = cols * rows;
-        int numberOfDeleteWall = (int)(3 * totalNumber);
+        int numberOfDeleteWall = (int) (3 * totalNumber);
         Random random = new Random();
-        while(numberOfDeleteWall != 0) {
+        while (numberOfDeleteWall != 0) {
             int randomCols = random.nextInt(totalNumber);
             int randomRows = random.nextInt(totalNumber);
             mazeToProcess.adjacencyMatrix()[randomRows][randomCols] = 5;
@@ -38,11 +38,11 @@ public class GeneratorLoopFromTreeWithRelief implements Generator{
             numberOfDeleteWall--;
         }
 
-        numberOfDeleteWall = (int)(3 * totalNumber);
-        while(numberOfDeleteWall != 0) {
+        numberOfDeleteWall = (int) (3 * totalNumber);
+        while (numberOfDeleteWall != 0) {
             int randomCols = random.nextInt(totalNumber);
             int randomRows = random.nextInt(totalNumber);
-            if(numberOfDeleteWall % 2 == 0) {
+            if (numberOfDeleteWall % 2 == 0) {
                 mazeToProcess.adjacencyMatrix()[randomRows][randomCols] = 7;
                 mazeToProcess.adjacencyMatrix()[randomCols][randomRows] = 7;
             } else {
@@ -51,7 +51,6 @@ public class GeneratorLoopFromTreeWithRelief implements Generator{
             }
             numberOfDeleteWall--;
         }
-
 
         return mazeToProcess;
     }

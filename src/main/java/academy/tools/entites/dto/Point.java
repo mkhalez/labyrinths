@@ -6,4 +6,4 @@ package academy.tools.entites.dto;
  * @param x значение строки в которой находиться элемента(считаем от 0) в матрице без коридоров и стен
  * @param y значение столбца в котором находиться элемент(считаем от 0) в матрице без коридоров и стен
  */
-public record Point(int x, int y) { }
+public record Point(int x, int y) {}

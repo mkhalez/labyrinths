@@ -5,6 +5,7 @@ import java.util.Set;
 
 /**
  * Сущность лабиринт
+ *
  * @param edges ребра содержащиеся в пути
  * @param vertexesInPath вершины содержащиеся в пути
  * @param vertexOfStart вершина начала пути

@@ -5,10 +5,9 @@ import academy.tools.entites.dto.Maze;
 import java.util.Random;
 
 /**
- * Генерация не идеального лабиринта в котором могут быть несколько путей до одной вершины
- * сначала с помощью Прима создаем идеальный лабиринт, а потом произвольно удаляем стенки.
- * Количество удаленных стенок от 0 до 0.8 * количество строк * количество столбцов матрицы,
- * без коридоров и стен.
+ * Генерация не идеального лабиринта в котором могут быть несколько путей до одной вершины сначала с помощью Прима
+ * создаем идеальный лабиринт, а потом произвольно удаляем стенки. Количество удаленных стенок от 0 до 0.8 * количество
+ * строк * количество столбцов матрицы, без коридоров и стен.
  */
 public class GeneratorLoopFromTree implements Generator {
     private final int rows;
@@ -24,9 +23,9 @@ public class GeneratorLoopFromTree implements Generator {
         Generator firtstGenerator = new GeneratorByPrim(rows, cols);
         Maze mazeToProcess = firtstGenerator.generate();
         int totalNumber = cols * rows;
-        int numberOfDeleteWall = (int)(0.8 * totalNumber);
+        int numberOfDeleteWall = (int) (0.8 * totalNumber);
         Random random = new Random();
-        while(numberOfDeleteWall != 0) {
+        while (numberOfDeleteWall != 0) {
             int randomCols = random.nextInt(totalNumber);
             int randomRows = random.nextInt(totalNumber);
             mazeToProcess.adjacencyMatrix()[randomRows][randomCols] = 1;

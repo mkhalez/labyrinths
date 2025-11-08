@@ -3,86 +3,77 @@ package academy.workwithcli;
 import academy.generators.ControllerToGenerateImpl;
 import academy.generators.appconfig.AppConfigForGenerate;
 import academy.generators.interfaces.ControllerToGenerate;
-import academy.solvers.appconfig.AppConfigForSolve;
 import academy.tools.entites.dto.TypeOfSurfaces;
 import academy.tools.entites.makers.TypeOfSurfacesConverterFromCLI;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectReader;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
-import picocli.CommandLine;
 import java.io.File;
 import java.io.IOException;
 import java.util.Map;
+import picocli.CommandLine;
 
-/**
- * Обработчик аргументов командной строки при указании подкоманды генерации
- */
+/** Обработчик аргументов командной строки при указании подкоманды генерации */
 @CommandLine.Command(
-    name = "generate",
-    description = "Generate a maze with specified algorithm and dimensions.",
-    version = "1.0.0"
-)
+        name = "generate",
+        description = "Generate a maze with specified algorithm and dimensions.",
+        version = "1.0.0")
 public class GenerateCommand implements Runnable {
 
     private AppConfigForGenerate config;
     private static final ObjectReader YAML_READER =
-        new ObjectMapper(new YAMLFactory()).findAndRegisterModules().reader();
+            new ObjectMapper(new YAMLFactory()).findAndRegisterModules().reader();
 
-    public GenerateCommand() { }
+    public GenerateCommand() {}
 
     public GenerateCommand(AppConfigForGenerate config) {
         this.config = config;
     }
 
-    @CommandLine.Option(names = {"-a", "--algorithm"},
-        description = "algorithm to generate(prim, dfs, mazewithloop, mazewithloopandrelief)")
+    @CommandLine.Option(
+            names = {"-a", "--algorithm"},
+            description = "algorithm to generate(prim, dfs, mazewithloop, mazewithloopandrelief)")
     private String algorithm;
 
     @CommandLine.Option(
-        names = {"--width", "-w"},
-        description = "the width of the maze matrix " +
-            "without corridors and walls <=75"
-    )
+            names = {"--width", "-w"},
+            description = "the width of the maze matrix " + "without corridors and walls <=75")
     private int width;
 
     @CommandLine.Option(
-        names = {"--height", "-h"},
-        description = "the height of the maze matrix " +
-            "without corridors and walls <=75"
-    )
+            names = {"--height", "-h"},
+            description = "the height of the maze matrix " + "without corridors and walls <=75")
     private int height;
 
     @CommandLine.Option(
-        names = {"--output", "-o"},
-        description = "the name of the file in which to " +
-            "display the result (optional)"
-    )
+            names = {"--output", "-o"},
+            description = "the name of the file in which to " + "display the result (optional)")
     private String output;
 
     @CommandLine.Option(
-        names = {"--surface"},
-        description = "type of surface to preset maze(ASCII, GRAY_WALL)",
-        converter = {TypeOfSurfacesConverterFromCLI.class}
-    )
+            names = {"--surface"},
+            description = "type of surface to preset maze(ASCII, GRAY_WALL)",
+            converter = {TypeOfSurfacesConverterFromCLI.class})
     private TypeOfSurfaces surface;
 
     @CommandLine.Option(
-        names = {"--config"},
-        description = "YAML configuration file for generation"
-    )
+            names = {"--config"},
+            description = "YAML configuration file for generation")
     private String configFileName;
 
     @Override
     public void run() {
         boolean successfulOperationOfYAML = true;
-        if(configFileName != null) {
-            if(!configFileName.endsWith(".yaml")) configFileName += ".yaml";
+        if (configFileName != null) {
+            if (!configFileName.endsWith(".yaml")) configFileName += ".yaml";
             File file = new File(configFileName);
-            if(!file.exists()) successfulOperationOfYAML = false;
+            if (!file.exists()) successfulOperationOfYAML = false;
             try {
                 var map = YAML_READER.readValue(file, Map.class);
-                if (!map.containsKey("algorithm") || !map.containsKey("width")
-                    || !map.containsKey("height") || !map.containsKey("surface")) {
+                if (!map.containsKey("algorithm")
+                        || !map.containsKey("width")
+                        || !map.containsKey("height")
+                        || !map.containsKey("surface")) {
                     successfulOperationOfYAML = false;
                 } else {
                     config = YAML_READER.readValue(file, AppConfigForGenerate.class);
@@ -100,7 +91,6 @@ public class GenerateCommand implements Runnable {
 
         ControllerToGenerate controller = new ControllerToGenerateImpl(config);
         controller.execute();
-
     }
 
     private AppConfigForGenerate loadConfig() {

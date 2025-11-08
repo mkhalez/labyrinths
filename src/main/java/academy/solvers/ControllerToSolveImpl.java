@@ -1,17 +1,16 @@
 package academy.solvers;
 
-import academy.generators.appconfig.AppConfigForGenerate;
-import academy.tools.entites.dto.Path;
+import academy.solvers.appconfig.AppConfigForSolve;
+import academy.solvers.interfaces.ControllerToSolve;
+import academy.solvers.interfaces.Solver;
 import academy.solvers.toolstodispaly.entites.DisplayInConsoleAfterSolve;
 import academy.solvers.toolstodispaly.entites.DisplayInFileAfterSolve;
 import academy.solvers.toolstodispaly.interfaces.OutputHandlerAfterSolve;
 import academy.solvers.toolstosolve.CreatingMazeFromFile;
-import academy.tools.entites.dto.Maze;
-import academy.solvers.appconfig.AppConfigForSolve;
-import academy.solvers.interfaces.ControllerToSolve;
-import academy.solvers.interfaces.Solver;
 import academy.solvers.toolstosolve.SolverByAStar;
 import academy.solvers.toolstosolve.SolverByDijkstra;
+import academy.tools.entites.dto.Maze;
+import academy.tools.entites.dto.Path;
 import academy.tools.entites.dto.TypeOfSurfaces;
 import java.io.File;
 import java.io.FileWriter;
@@ -31,56 +30,74 @@ public class ControllerToSolveImpl implements ControllerToSolve {
     @Override
     public boolean validate() {
 
-        if(config.surface() == null)
-            config = new AppConfigForSolve(config.algorithm(), config.fileWithMaze(),
-                config.start(), config.end(), config.output(), TypeOfSurfaces.ASCII);
+        if (config.surface() == null)
+            config = new AppConfigForSolve(
+                    config.algorithm(),
+                    config.fileWithMaze(),
+                    config.start(),
+                    config.end(),
+                    config.output(),
+                    TypeOfSurfaces.ASCII);
 
-        if(config.fileWithMaze() == null) return false;
-        if(!config.fileWithMaze().endsWith(".txt") ) {
-            config = new AppConfigForSolve(config.algorithm(),
-                config.fileWithMaze() + ".txt", config.start(),
-                config.end(), config.output(), config.surface());
+        if (config.fileWithMaze() == null) return false;
+        if (!config.fileWithMaze().endsWith(".txt")) {
+            config = new AppConfigForSolve(
+                    config.algorithm(),
+                    config.fileWithMaze() + ".txt",
+                    config.start(),
+                    config.end(),
+                    config.output(),
+                    config.surface());
         }
 
         File fileWithMaze = new File(config.fileWithMaze());
-        if(!fileWithMaze.exists()) return false;
+        if (!fileWithMaze.exists()) return false;
 
         startMaze = CreatingMazeFromFile.createMaze(config.fileWithMaze());
-        if(startMaze == null) return false;
+        if (startMaze == null) return false;
 
         switch (config.algorithm()) {
             case "dijkstra":
-                solver = new SolverByDijkstra(startMaze.adjacencyMatrix(),
-                    startMaze.initialRows(), startMaze.initialCols());
+                solver = new SolverByDijkstra(
+                        startMaze.adjacencyMatrix(), startMaze.initialRows(), startMaze.initialCols());
                 break;
             case "astar":
-                solver = new SolverByAStar(startMaze.adjacencyMatrix(),
-                    startMaze.initialRows(), startMaze.initialCols());
+                solver = new SolverByAStar(
+                        startMaze.adjacencyMatrix(), startMaze.initialRows(), startMaze.initialCols());
                 break;
             default:
                 return false;
         }
 
-        if(config.start().x() < 0 || config.start().x() > startMaze.initialRows() - 1 ||
-            config.start().y() < 0 || config.start().y() > startMaze.initialCols() - 1 ||
-            config.end().x() < 0 || config.end().x() > startMaze.initialRows() - 1 ||
-            config.end().y() < 0 || config.end().y() > startMaze.initialCols() - 1) {
+        if (config.start().x() < 0
+                || config.start().x() > startMaze.initialRows() - 1
+                || config.start().y() < 0
+                || config.start().y() > startMaze.initialCols() - 1
+                || config.end().x() < 0
+                || config.end().x() > startMaze.initialRows() - 1
+                || config.end().y() < 0
+                || config.end().y() > startMaze.initialCols() - 1) {
             return false;
         }
 
-        if(config.output() == null) {
+        if (config.output() == null) {
             displayer = new DisplayInConsoleAfterSolve();
             return true;
         }
 
-        if(!config.output().endsWith(".txt")) {
-            config = new AppConfigForSolve(config.algorithm(), config.fileWithMaze(),
-                config.start(), config.end(), config.output() + ".txt", config.surface());
+        if (!config.output().endsWith(".txt")) {
+            config = new AppConfigForSolve(
+                    config.algorithm(),
+                    config.fileWithMaze(),
+                    config.start(),
+                    config.end(),
+                    config.output() + ".txt",
+                    config.surface());
         }
 
         File fileToSave = new File(config.output());
 
-        if(!fileToSave.exists()) {
+        if (!fileToSave.exists()) {
             try {
                 File parent = fileToSave.getParentFile();
                 if (parent != null && !parent.exists()) parent.mkdirs();
@@ -102,7 +119,6 @@ public class ControllerToSolveImpl implements ControllerToSolve {
         displayer = new DisplayInFileAfterSolve();
 
         return true;
-
     }
 
     @Override

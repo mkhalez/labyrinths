@@ -1,17 +1,13 @@
 package academy.tools.entites.dto;
 
 /**
- * Сущность содержащая графические элементы лабиринта
- * такие как свободное пространство, стена, преграда, бустер,
- * символ пути, символ начла пути, символ конца пути
+ * Сущность содержащая графические элементы лабиринта такие как свободное пространство, стена, преграда, бустер, символ
+ * пути, символ начла пути, символ конца пути
  */
 public enum TypeOfSurfaces {
-    ASCII ("#", " ", "O", "X",
-        ".", "*", "%"),
+    ASCII("#", " ", "O", "X", ".", "*", "%"),
 
-    GRAY_WALL ("\uD83C\uDF33", "\u3000",
-        "\uD83E\uDDCD", "❌", "\uD83D\uDFE4",
-        "\uD83E\uDE99", "\uD83D\uDEA7");
+    GRAY_WALL("\uD83C\uDF33", "\u3000", "\uD83E\uDDCD", "❌", "\uD83D\uDFE4", "\uD83E\uDE99", "\uD83D\uDEA7");
 
     private final String surface;
     private final String space;
@@ -22,9 +18,14 @@ public enum TypeOfSurfaces {
     private final String barrier;
     private final String booster;
 
-    TypeOfSurfaces(String surface, String space, String startPoint,
-                   String endPoint, String symbolOfPath,
-                   String booster, String barrier) {
+    TypeOfSurfaces(
+            String surface,
+            String space,
+            String startPoint,
+            String endPoint,
+            String symbolOfPath,
+            String booster,
+            String barrier) {
         this.surface = surface;
         this.space = space;
         this.startPoint = startPoint;
@@ -69,5 +70,4 @@ public enum TypeOfSurfaces {
             default -> throw new IllegalArgumentException("Unknown surface: " + name);
         };
     }
-
 }

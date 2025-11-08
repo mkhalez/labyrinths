@@ -2,7 +2,7 @@ package academy.solvers.interfaces;
 
 public interface ControllerToSolve {
     default boolean execute() {
-        if(!validate()) return false;
+        if (!validate()) return false;
         solve();
         presentation();
 
@@ -10,6 +10,8 @@ public interface ControllerToSolve {
     }
 
     boolean validate();
+
     void presentation();
+
     void solve();
 }

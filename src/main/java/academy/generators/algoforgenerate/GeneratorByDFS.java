@@ -1,7 +1,7 @@
 package academy.generators.algoforgenerate;
 
-import academy.tools.entites.dto.Edge;
 import academy.generators.interfaces.Generator;
+import academy.tools.entites.dto.Edge;
 import academy.tools.entites.dto.Maze;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -11,21 +11,16 @@ import java.util.Set;
 import java.util.Stack;
 
 /**
- * Класс реализует алгоритм построения лабиринта на базе DFS
- * Алгоритм:
- * Сначала создается матрица смежности grid-решетки
- * В стеке храниться очередь обработки вершин, в passedVertex пройденные вершины и
- * в usingInPathEdges сущность ребро, которая хранит две вершины
- * На каждом этапе из стека достаем вершину и смотрим по матрице смежности. Если данная вершина
- * в grid-решетки связана с какой-то вершиной_i, но в этой вершине_i мы уже были, то ставим стенку, то есть значение
- * 0 в матрице смежности, иначе добавляем в список ребер-претендентов на выбор для следующей обработки,
- * в случае, если этот список не пустой пушим данную вершину обратно в стек
- * и выбираем произвольное ребро из полученного списка, добавляем его в список посещенных ребер
- * и пушим в стек новую вершину, которая
- * соединялась посредством выбранного ребра с данной вершиной. В случае если список пуст мы не пушим ничего
- * и тем самым на следующей операции достаем предыдущую вершину, которую обрабатывали, тем саммы
- * возвращаемся на шаг назад. Повторяем действия пока в стеке есть вершины.
- * <a href="https://habr.com/ru/articles/778202/">...</a> Можно ознакомиться с описанием алгоритма в
+ * Класс реализует алгоритм построения лабиринта на базе DFS Алгоритм: Сначала создается матрица смежности grid-решетки
+ * В стеке храниться очередь обработки вершин, в passedVertex пройденные вершины и в usingInPathEdges сущность ребро,
+ * которая хранит две вершины На каждом этапе из стека достаем вершину и смотрим по матрице смежности. Если данная
+ * вершина в grid-решетки связана с какой-то вершиной_i, но в этой вершине_i мы уже были, то ставим стенку, то есть
+ * значение 0 в матрице смежности, иначе добавляем в список ребер-претендентов на выбор для следующей обработки, в
+ * случае, если этот список не пустой пушим данную вершину обратно в стек и выбираем произвольное ребро из полученного
+ * списка, добавляем его в список посещенных ребер и пушим в стек новую вершину, которая соединялась посредством
+ * выбранного ребра с данной вершиной. В случае если список пуст мы не пушим ничего и тем самым на следующей операции
+ * достаем предыдущую вершину, которую обрабатывали, тем саммы возвращаемся на шаг назад. Повторяем действия пока в
+ * стеке есть вершины. <a href="https://habr.com/ru/articles/778202/">...</a> Можно ознакомиться с описанием алгоритма в
  * более наглядной форме.
  */
 public class GeneratorByDFS implements Generator {
@@ -53,21 +48,20 @@ public class GeneratorByDFS implements Generator {
         flowOfVertex.push(randomVertex);
         passedVertex.add(randomVertex);
 
-        while(!flowOfVertex.isEmpty()) {
+        while (!flowOfVertex.isEmpty()) {
             int currentVertex = flowOfVertex.pop();
             List<Integer> edges = new ArrayList<>();
-            for(int i = 0; i < totalNumber; i++) {
-                if(matrix[currentVertex][i] == 1 && !usingInPathEdges.contains(new Edge(i, currentVertex))) {
-                    if(passedVertex.contains(i)) {
+            for (int i = 0; i < totalNumber; i++) {
+                if (matrix[currentVertex][i] == 1 && !usingInPathEdges.contains(new Edge(i, currentVertex))) {
+                    if (passedVertex.contains(i)) {
                         matrix[currentVertex][i] = 0;
                         matrix[i][currentVertex] = 0;
-                    } else{
+                    } else {
                         edges.add(i);
                     }
-
                 }
             }
-            if(!edges.isEmpty()) {
+            if (!edges.isEmpty()) {
                 flowOfVertex.push(currentVertex);
                 int index = random.nextInt(edges.size());
                 int randomEdge = edges.get(index);

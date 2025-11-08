@@ -1,5 +1,8 @@
 package academy;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import academy.generators.algoforgenerate.GeneratorByDFS;
 import academy.generators.algoforgenerate.GeneratorByPrim;
 import academy.generators.interfaces.Generator;
@@ -12,8 +15,6 @@ import academy.tools.entites.dto.Maze;
 import academy.tools.entites.dto.Path;
 import academy.tools.entites.dto.Point;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class CheckCorrectFormatOfStringTest {
     @Test
@@ -27,7 +28,6 @@ public class CheckCorrectFormatOfStringTest {
 
         // Assert
         assertEquals("###\n# #\n###\n", result);
-
     }
 
     @Test
@@ -37,19 +37,17 @@ public class CheckCorrectFormatOfStringTest {
         Maze maze = generator.generate();
 
         // Act
-        String result = CreatingStringFromMaze.create(maze, "\uD83C\uDF33", "\u3000",
-            "\uD83E\uDE99", "\uD83D\uDEA7");
-        String answer = "\uD83C\uDF33\uD83C\uDF33\uD83C\uDF33\n" +
-            "\uD83C\uDF33　\uD83C\uDF33\n" +
-            "\uD83C\uDF33　\uD83C\uDF33\n" +
-            "\uD83C\uDF33　\uD83C\uDF33\n" +
-            "\uD83C\uDF33　\uD83C\uDF33\n" +
-            "\uD83C\uDF33　\uD83C\uDF33\n" +
-            "\uD83C\uDF33　\uD83C\uDF33\n" +
-            "\uD83C\uDF33　\uD83C\uDF33\n" +
-            "\uD83C\uDF33　\uD83C\uDF33\n" +
-            "\uD83C\uDF33　\uD83C\uDF33\n" +
-            "\uD83C\uDF33\uD83C\uDF33\uD83C\uDF33\n";
+        String result = CreatingStringFromMaze.create(maze, "\uD83C\uDF33", "\u3000", "\uD83E\uDE99", "\uD83D\uDEA7");
+        String answer = "\uD83C\uDF33\uD83C\uDF33\uD83C\uDF33\n" + "\uD83C\uDF33　\uD83C\uDF33\n"
+                + "\uD83C\uDF33　\uD83C\uDF33\n"
+                + "\uD83C\uDF33　\uD83C\uDF33\n"
+                + "\uD83C\uDF33　\uD83C\uDF33\n"
+                + "\uD83C\uDF33　\uD83C\uDF33\n"
+                + "\uD83C\uDF33　\uD83C\uDF33\n"
+                + "\uD83C\uDF33　\uD83C\uDF33\n"
+                + "\uD83C\uDF33　\uD83C\uDF33\n"
+                + "\uD83C\uDF33　\uD83C\uDF33\n"
+                + "\uD83C\uDF33\uD83C\uDF33\uD83C\uDF33\n";
 
         // Assert
         assertEquals(answer, result);
@@ -62,46 +60,26 @@ public class CheckCorrectFormatOfStringTest {
         Maze maze = generator.generate();
 
         // Act
-        String result = CreatingStringFromMaze.create(maze, "#", " ",
-            "*", "%");
-        String firstOption =
-            "#####\n" +
-            "# # #\n" +
-            "# # #\n" +
-            "#   #\n" +
-            "#####\n";
-        String secondOption =
-            "#####\n" +
-            "#   #\n" +
-            "# # #\n" +
-            "# # #\n" +
-            "#####\n";
-        String thirdOption =
-            "#####\n" +
-            "#   #\n" +
-            "### #\n" +
-            "#   #\n" +
-            "#####\n";
-        String fouthOption =
-            "#####\n" +
-            "#   #\n" +
-            "# ###\n" +
-            "#   #\n" +
-            "#####\n";
+        String result = CreatingStringFromMaze.create(maze, "#", " ", "*", "%");
+        String firstOption = "#####\n" + "# # #\n" + "# # #\n" + "#   #\n" + "#####\n";
+        String secondOption = "#####\n" + "#   #\n" + "# # #\n" + "# # #\n" + "#####\n";
+        String thirdOption = "#####\n" + "#   #\n" + "### #\n" + "#   #\n" + "#####\n";
+        String fouthOption = "#####\n" + "#   #\n" + "# ###\n" + "#   #\n" + "#####\n";
 
         // Assert
-        assertTrue(result.equals(firstOption) || result.equals(secondOption) ||
-            result.equals(thirdOption) || result.equals(fouthOption));
+        assertTrue(result.equals(firstOption)
+                || result.equals(secondOption)
+                || result.equals(thirdOption)
+                || result.equals(fouthOption));
     }
-
 
     @Test
     void threeByThreeWithASCIIByAstar() {
         // Arrange
         String path = CreatingMazeFromFile.class
-            .getClassLoader()
-            .getResource("test_cases/test_result1_1.txt")
-            .getPath();
+                .getClassLoader()
+                .getResource("test_cases/test_result1_1.txt")
+                .getPath();
 
         Maze maze = CreatingMazeFromFile.createMaze(path);
         Solver solver = new SolverByDijkstra(maze.adjacencyMatrix(), maze.initialRows(), maze.initialCols());
@@ -111,20 +89,9 @@ public class CheckCorrectFormatOfStringTest {
         // Act
 
         Path pathOfSolving = solver.solve(start, end);
-        String result = CreatingStringFromMazeWithPath.create(maze,
-            pathOfSolving, "#", " ",
-            "O", "X",
-           ".");
+        String result = CreatingStringFromMazeWithPath.create(maze, pathOfSolving, "#", " ", "O", "X", ".");
 
-
-        String answer =
-            "#######\n" +
-            "#O  # #\n" +
-            "#.### #\n" +
-            "#.#   #\n" +
-            "#.### #\n" +
-            "#..X  #\n" +
-            "#######\n";
+        String answer = "#######\n" + "#O  # #\n" + "#.### #\n" + "#.#   #\n" + "#.### #\n" + "#..X  #\n" + "#######\n";
 
         // Assert
         assertTrue(result.equals(answer));
