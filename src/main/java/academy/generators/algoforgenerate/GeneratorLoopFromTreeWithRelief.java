@@ -1,7 +1,7 @@
 package academy.generators.algoforgenerate;
 
 import academy.generators.interfaces.Generator;
-import academy.maze.dto.Maze;
+import academy.tools.entites.dto.Maze;
 import java.util.Random;
 
 public class GeneratorLoopFromTreeWithRelief implements Generator{

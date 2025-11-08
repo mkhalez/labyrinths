@@ -1,8 +1,8 @@
 package academy.generators.algoforgenerate;
 
-import academy.maze.dto.Edge;
+import academy.tools.entites.dto.Edge;
 import academy.generators.interfaces.Generator;
-import academy.maze.dto.Maze;
+import academy.tools.entites.dto.Maze;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;

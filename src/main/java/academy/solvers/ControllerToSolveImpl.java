@@ -1,11 +1,11 @@
 package academy.solvers;
 
-import academy.maze.dto.Path;
+import academy.tools.entites.dto.Path;
 import academy.solvers.toolstodispaly.entites.DisplayInConsoleAfterSolve;
 import academy.solvers.toolstodispaly.entites.DisplayInFileAfterSolve;
 import academy.solvers.toolstodispaly.interfaces.OutputHandlerAfterSolve;
 import academy.solvers.toolstosolve.CreatingMazeFromFile;
-import academy.maze.dto.Maze;
+import academy.tools.entites.dto.Maze;
 import academy.solvers.appconfig.AppConfigForSolve;
 import academy.solvers.interfaces.ControllerToSolve;
 import academy.solvers.interfaces.Solver;

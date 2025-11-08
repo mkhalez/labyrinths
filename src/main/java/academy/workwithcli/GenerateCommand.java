@@ -3,8 +3,8 @@ package academy.workwithcli;
 import academy.generators.ControllerToGenerateImpl;
 import academy.generators.appconfig.AppConfigForGenerate;
 import academy.generators.interfaces.ControllerToGenerate;
-import academy.maze.dto.TypeOfSurfaces;
-import academy.tools.entites.TypeOfSurfacesConverterFromCLI;
+import academy.tools.entites.dto.TypeOfSurfaces;
+import academy.tools.entites.makers.TypeOfSurfacesConverterFromCLI;
 import picocli.CommandLine;
 
 @CommandLine.Command(

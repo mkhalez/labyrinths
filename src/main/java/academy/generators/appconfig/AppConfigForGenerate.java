@@ -1,6 +1,6 @@
 package academy.generators.appconfig;
 
-import academy.maze.dto.TypeOfSurfaces;
+import academy.tools.entites.dto.TypeOfSurfaces;
 
 public record AppConfigForGenerate(String algorithm, int width, int height, String output, TypeOfSurfaces surface) {
 //    @Override

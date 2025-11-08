@@ -2,8 +2,8 @@ package academy.generators.toolstodisplay.enteties;
 
 import academy.generators.appconfig.AppConfigForGenerate;
 import academy.generators.toolstodisplay.interfaces.OutputHandlerAfterGenerate;
-import academy.maze.dto.Maze;
-import academy.tools.entites.Printer;
+import academy.tools.entites.dto.Maze;
+import academy.tools.entites.makers.Printer;
 
 public class DisplayInConsoleAfterGenerate implements OutputHandlerAfterGenerate {
     @Override

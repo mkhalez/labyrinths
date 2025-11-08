@@ -1,4 +1,4 @@
-package academy.maze.dto;
+package academy.tools.entites.dto;
 
 import java.util.List;
 import java.util.Set;

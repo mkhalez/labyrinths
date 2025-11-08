@@ -1,6 +1,6 @@
-package academy.tools.entites;
+package academy.tools.entites.makers;
 
-import academy.maze.dto.TypeOfSurfaces;
+import academy.tools.entites.dto.TypeOfSurfaces;
 import picocli.CommandLine;
 
 public class TypeOfSurfacesConverterFromCLI implements CommandLine.ITypeConverter<TypeOfSurfaces> {

@@ -1,8 +1,7 @@
 package academy.solvers.toolstodispaly.entites;
 
-import academy.generators.toolstodisplay.enteties.CreatingStringFromMaze;
-import academy.maze.dto.Maze;
-import academy.maze.dto.Path;
+import academy.tools.entites.dto.Maze;
+import academy.tools.entites.dto.Path;
 import academy.solvers.appconfig.AppConfigForSolve;
 import academy.solvers.toolstodispaly.interfaces.OutputHandlerAfterSolve;
 import java.io.BufferedWriter;

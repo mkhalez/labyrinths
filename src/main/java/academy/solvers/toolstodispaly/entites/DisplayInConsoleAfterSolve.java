@@ -1,12 +1,10 @@
 package academy.solvers.toolstodispaly.entites;
 
-import academy.generators.appconfig.AppConfigForGenerate;
-import academy.maze.dto.Maze;
-import academy.generators.toolstodisplay.interfaces.OutputHandlerAfterGenerate;
-import academy.maze.dto.Path;
+import academy.tools.entites.dto.Maze;
+import academy.tools.entites.dto.Path;
 import academy.solvers.appconfig.AppConfigForSolve;
 import academy.solvers.toolstodispaly.interfaces.OutputHandlerAfterSolve;
-import academy.tools.entites.Printer;
+import academy.tools.entites.makers.Printer;
 
 public class DisplayInConsoleAfterSolve implements OutputHandlerAfterSolve {
     @Override

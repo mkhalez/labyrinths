@@ -1,4 +1,4 @@
-package academy.maze.dto;
+package academy.tools.entites.dto;
 
 public enum TypeOfSurfaces {
     ASCII ("#", " ", "*", "$",

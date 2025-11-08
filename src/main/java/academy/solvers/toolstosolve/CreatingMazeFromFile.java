@@ -1,11 +1,14 @@
 package academy.solvers.toolstosolve;
 
-import academy.maze.dto.Maze;
+import academy.tools.entites.dto.Maze;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 
 public class CreatingMazeFromFile {
+    private static final int CONSTRUCTION_SIGN = 0x1F6A7;
+    private static final int COIN = 0x1FA99;
+    private static final int SPACE = 0x3000;
     public static Maze createMaze(String nameOfFile) {
         int numberOfRows = 0;
         int numberOfCols = 0;
@@ -23,8 +26,8 @@ public class CreatingMazeFromFile {
                 for(int i = 0; i < symbols.length; i++) {
                     int symbol = symbols[i];
                     if(symbol == '0' || symbol == '%' ||
-                        symbol == 0x1F6A7 ||
-                        symbol == 0x1FA99) {
+                        symbol == CONSTRUCTION_SIGN ||
+                        symbol == COIN) {
                         withAdditionalElement = true;
                     }
                 }
@@ -54,22 +57,7 @@ public class CreatingMazeFromFile {
                     for(int i = 2, counterInLine = 0; i < numberOfCols; i += 2, counterInLine++) {
                         int symbol = symbols[i];
                         int index = rowsOfCoreMatrix * cols + counterInLine;
-                        if(symbol == 0x3000 && withAdditionalElement) {
-                            matrix[index][index + 1] = 5;
-                            matrix[index + 1][index] = 5;
-                        } else if (symbol == 0x3000) {
-                            matrix[index][index + 1] = 1;
-                            matrix[index + 1][index] = 1;
-                        } else if(symbol == ' ') {
-                            matrix[index][index + 1] = 1;
-                            matrix[index + 1][index] = 1;
-                        } else if(symbol == '0' || symbol == 0x1FA99) {
-                            matrix[index][index + 1] = 3;
-                            matrix[index + 1][index] = 3;
-                        } else if(symbol == '%' || symbol == 0x1F6A7) {
-                            matrix[index][index + 1] = 7;
-                            matrix[index + 1][index] = 7;
-                        }
+                        chooseTypeOfEdge(symbol, withAdditionalElement, matrix, index, 1);
                     }
 
                 } else {
@@ -77,22 +65,7 @@ public class CreatingMazeFromFile {
 
                         int symbol = symbols[i];
                         int index = rowsOfCoreMatrix * cols + counterInLine;
-                        if(symbol == 0x3000 && withAdditionalElement) {
-                            matrix[index][index + cols] = 5;
-                            matrix[index + cols][index] = 5;
-                        } else if (symbol == 0x3000 ) {
-                            matrix[index][index + cols] = 1;
-                            matrix[index + cols][index] = 1;
-                        } else if(symbol == ' ') {
-                            matrix[index][index + cols] = 1;
-                            matrix[index + cols][index] = 1;
-                        } else if(symbol == '0' || symbol == 0x1FA99) {
-                            matrix[index][index + cols] = 3;
-                            matrix[index + cols][index] = 3;
-                        } else if(symbol == '%' || symbol == 0x1F6A7) {
-                            matrix[index][index + cols] = 7;
-                            matrix[index + cols][index] = 7;
-                        }
+                        chooseTypeOfEdge(symbol, withAdditionalElement, matrix, index, cols);
                     }
 
                     rowsOfCoreMatrix++;
@@ -103,6 +76,26 @@ public class CreatingMazeFromFile {
         } catch (IOException e) { return null; }
 
         return new Maze(matrix, rows, cols);
+    }
+
+    private static void chooseTypeOfEdge(int symbol, boolean withAdditionalElement,
+                                         int[][] matrix, int index, int shift) {
+        if(symbol == SPACE && withAdditionalElement) {
+            matrix[index][index + shift] = 5;
+            matrix[index + shift][index] = 5;
+        } else if (symbol == SPACE ) {
+            matrix[index][index + shift] = 1;
+            matrix[index + shift][index] = 1;
+        } else if(symbol == ' ') {
+            matrix[index][index + shift] = 1;
+            matrix[index + shift][index] = 1;
+        } else if(symbol == '0' || symbol == COIN) {
+            matrix[index][index + shift] = 3;
+            matrix[index + shift][index] = 3;
+        } else if(symbol == '%' || symbol == CONSTRUCTION_SIGN) {
+            matrix[index][index + shift] = 7;
+            matrix[index + shift][index] = 7;
+        }
     }
 }
 

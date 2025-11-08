@@ -2,7 +2,7 @@ package academy.generators.toolstodisplay.enteties;
 
 import academy.generators.appconfig.AppConfigForGenerate;
 import academy.generators.toolstodisplay.interfaces.OutputHandlerAfterGenerate;
-import academy.maze.dto.Maze;
+import academy.tools.entites.dto.Maze;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;

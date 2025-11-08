@@ -1,11 +1,11 @@
 package academy.workwithcli;
 
-import academy.maze.dto.Point;
-import academy.maze.dto.TypeOfSurfaces;
+import academy.tools.entites.dto.Point;
+import academy.tools.entites.dto.TypeOfSurfaces;
 import academy.solvers.ControllerToSolveImpl;
 import academy.solvers.appconfig.AppConfigForSolve;
-import academy.tools.entites.PointConverterFromCLI;
-import academy.tools.entites.TypeOfSurfacesConverterFromCLI;
+import academy.tools.entites.makers.PointConverterFromCLI;
+import academy.tools.entites.makers.TypeOfSurfacesConverterFromCLI;
 import picocli.CommandLine;
 
 @CommandLine.Command(

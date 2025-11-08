@@ -1,6 +1,6 @@
-package academy.tools.entites;
+package academy.tools.entites.makers;
 
-import academy.maze.dto.Point;
+import academy.tools.entites.dto.Point;
 import picocli.CommandLine;
 
 public class PointConverterFromCLI implements CommandLine.ITypeConverter<Point> {

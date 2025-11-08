@@ -10,7 +10,7 @@ import academy.generators.interfaces.Generator;
 import academy.generators.toolstodisplay.interfaces.OutputHandlerAfterGenerate;
 import academy.generators.toolstodisplay.enteties.DisplayInConsoleAfterGenerate;
 import academy.generators.toolstodisplay.enteties.DisplayInFileAfterGenerate;
-import academy.maze.dto.Maze;
+import academy.tools.entites.dto.Maze;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;

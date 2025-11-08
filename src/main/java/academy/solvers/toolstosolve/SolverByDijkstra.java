@@ -1,9 +1,8 @@
 package academy.solvers.toolstosolve;
 
-import academy.maze.dto.Edge;
-import academy.maze.dto.Maze;
-import academy.maze.dto.Path;
-import academy.maze.dto.Point;
+import academy.tools.entites.dto.Edge;
+import academy.tools.entites.dto.Path;
+import academy.tools.entites.dto.Point;
 import academy.solvers.interfaces.Solver;
 import java.util.ArrayList;
 import java.util.Arrays;

@@ -1,6 +1,6 @@
 package academy.generators.toolstodisplay.enteties;
 
-import academy.maze.dto.Maze;
+import academy.tools.entites.dto.Maze;
 
 public class CreatingStringFromMaze {
     public static String create(Maze maze, String surface,
@@ -29,24 +29,9 @@ public class CreatingStringFromMaze {
                         }
                         int upperIndexInMatrix = i * cols + indexOfCellToCompare;
                         int lowerIndexInMatrix = (i + 1) * cols + indexOfCellToCompare;
-                        switch (maze.adjacencyMatrix()[upperIndexInMatrix][lowerIndexInMatrix]) {
-                            case 0:
-                                result.append(surface);
-                                break;
+                        chooseTypeOfSurface(maze.adjacencyMatrix()[upperIndexInMatrix][lowerIndexInMatrix],
+                            result, surface, space, booster, barrier);
 
-                            case 1:
-                            case 5:
-                                result.append(space);
-                                break;
-
-                            case 3:
-                                result.append(booster);
-                                break;
-
-                            case 7:
-                                result.append(barrier);
-                                break;
-                        }
                         indexOfCellToCompare++;
                     }
                     result.append(surface).append("\n");
@@ -54,27 +39,32 @@ public class CreatingStringFromMaze {
                     continue;
                 }
 
-                int response = maze.adjacencyMatrix()[i * cols + j][i * cols + j + 1];
-                switch (response) {
-                    case 0:
-                        result.append(surface);
-                        break;
-
-                    case 1:
-                    case 5:
-                        result.append(space);
-                        break;
-
-                    case 3:
-                        result.append(booster);
-                        break;
-
-                    case 7:
-                        result.append(barrier);
-                        break;
-                }
+                chooseTypeOfSurface(maze.adjacencyMatrix()[i * cols + j][i * cols + j + 1],
+                    result, surface, space, booster, barrier);
             }
         }
         return  result.toString();
+    }
+
+    private static void chooseTypeOfSurface(int response, StringBuilder result, String surface,
+                                    String space, String booster, String barrier) {
+        switch (response) {
+            case 0:
+                result.append(surface);
+                break;
+
+            case 1:
+            case 5:
+                result.append(space);
+                break;
+
+            case 3:
+                result.append(booster);
+                break;
+
+            case 7:
+                result.append(barrier);
+                break;
+        }
     }
 }

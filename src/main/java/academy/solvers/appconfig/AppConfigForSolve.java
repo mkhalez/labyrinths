@@ -1,7 +1,7 @@
 package academy.solvers.appconfig;
 
-import academy.maze.dto.Point;
-import academy.maze.dto.TypeOfSurfaces;
+import academy.tools.entites.dto.Point;
+import academy.tools.entites.dto.TypeOfSurfaces;
 
 public record AppConfigForSolve(String algorithm, String fileWithMaze, Point start, Point end, String output, TypeOfSurfaces surface) {
 //    @Override

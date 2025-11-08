@@ -1,8 +1,8 @@
 package academy.solvers.toolstodispaly.entites;
 
-import academy.maze.dto.Edge;
-import academy.maze.dto.Maze;
-import academy.maze.dto.Path;
+import academy.tools.entites.dto.Edge;
+import academy.tools.entites.dto.Maze;
+import academy.tools.entites.dto.Path;
 
 public class CreatingStringFromMazeWithPath {
     public static String create(Maze maze, Path path, String surface, String space,
