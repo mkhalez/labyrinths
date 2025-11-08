@@ -2,7 +2,7 @@ package academy.solvers.toolstosolve;
 
 import academy.solvers.interfaces.Solver;
 import academy.tools.entites.dto.Edge;
-import academy.tools.entites.dto.Path;
+import academy.tools.entites.dto.PathInMaze;
 import academy.tools.entites.dto.Point;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -35,7 +35,7 @@ public class SolverByDijkstra implements Solver {
     }
 
     @Override
-    public Path solve(Point start, Point end) {
+    public PathInMaze solve(Point start, Point end) {
         int numberOfStart = start.x() * cols + start.y();
         int finishVertex = end.x() * cols + end.y();
         int[] path = new int[totalNumber];
@@ -87,6 +87,6 @@ public class SolverByDijkstra implements Solver {
             edges.add(new Edge(pathOfFinishVertex.get(i - 1), pathOfFinishVertex.get(i)));
         }
 
-        return new Path(edges, pathOfFinishVertex, numberOfStart, finishVertex);
+        return new PathInMaze(edges, pathOfFinishVertex, numberOfStart, finishVertex);
     }
 }

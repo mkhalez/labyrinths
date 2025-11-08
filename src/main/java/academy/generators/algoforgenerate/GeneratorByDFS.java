@@ -3,7 +3,9 @@ package academy.generators.algoforgenerate;
 import academy.generators.interfaces.Generator;
 import academy.tools.entites.dto.Edge;
 import academy.tools.entites.dto.Maze;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Deque;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
@@ -39,7 +41,7 @@ public class GeneratorByDFS implements Generator {
     @Override
     public Maze generate() {
         Set<Integer> passedVertex = new HashSet<>();
-        Stack<Integer> flowOfVertex = new Stack<>();
+        Deque<Integer> flowOfVertex = new ArrayDeque<>();
         Set<Edge> usingInPathEdges = new HashSet<>();
         createGridMatrix(totalNumber, cols, rows, matrix);
 

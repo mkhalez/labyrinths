@@ -11,7 +11,7 @@ import java.util.Set;
  * @param vertexOfStart вершина начала пути
  * @param vertexOfEnd вершина конца пути
  */
-public record Path(Set<Edge> edges, List<Integer> vertexesInPath, int vertexOfStart, int vertexOfEnd) {
+public record PathInMaze(Set<Edge> edges, List<Integer> vertexesInPath, int vertexOfStart, int vertexOfEnd) {
     public void Add(Edge edge) {
         edges.add(edge);
     }

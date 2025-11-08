@@ -7,7 +7,7 @@ import academy.solvers.toolstosolve.CreatingMazeFromFile;
 import academy.solvers.toolstosolve.SolverByAStar;
 import academy.solvers.toolstosolve.SolverByDijkstra;
 import academy.tools.entites.dto.Maze;
-import academy.tools.entites.dto.Path;
+import academy.tools.entites.dto.PathInMaze;
 import academy.tools.entites.dto.Point;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -27,7 +27,7 @@ public class OptimalPathWithMultiplePathsTest {
 
         // Act
 
-        Path pathOfSolving = solver.solve(start, end);
+        PathInMaze pathOfSolving = solver.solve(start, end);
 
         // Assert
         assertEquals(3, pathOfSolving.vertexesInPath().size());
@@ -48,7 +48,7 @@ public class OptimalPathWithMultiplePathsTest {
 
         // Act
 
-        Path pathOfSolving = solver.solve(start, end);
+        PathInMaze pathOfSolving = solver.solve(start, end);
 
         // Assert
         assertEquals(3, pathOfSolving.vertexesInPath().size());
@@ -69,7 +69,7 @@ public class OptimalPathWithMultiplePathsTest {
 
         // Act
 
-        Path pathOfSolving = solver.solve(start, end);
+        PathInMaze pathOfSolving = solver.solve(start, end);
 
         // Assert
         assertEquals(3, pathOfSolving.vertexesInPath().size());

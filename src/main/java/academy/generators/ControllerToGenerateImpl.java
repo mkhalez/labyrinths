@@ -15,6 +15,10 @@ import academy.tools.entites.dto.TypeOfSurfaces;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
 
 public class ControllerToGenerateImpl implements ControllerToGenerate {
     private AppConfigForGenerate config;
@@ -61,26 +65,21 @@ public class ControllerToGenerateImpl implements ControllerToGenerate {
                     config.algorithm(), config.width(), config.height(), config.output() + ".txt", config.surface());
         }
 
-        File fileToSave = new File(config.output());
-
-        if (!fileToSave.exists()) {
-            try {
-                File parent = fileToSave.getParentFile();
-                if (parent != null && !parent.exists()) parent.mkdirs();
-
-                if (!fileToSave.createNewFile()) return false;
-
-            } catch (IOException e) {
-                return false;
-            }
-        }
-
+        Path filePath = Paths.get(config.output());
         try {
-            FileWriter writer = new FileWriter(fileToSave, false);
-            writer.close();
+            Files.createDirectories(filePath.getParent());
+
+            if (Files.notExists(filePath)) {
+                Files.createFile(filePath);
+            }
+
+            try (var writer = Files.newBufferedWriter(
+                filePath, StandardOpenOption.CREATE, StandardOpenOption.WRITE)) {
+            }
         } catch (IOException e) {
             return false;
         }
+
 
         displayer = new DisplayInFileAfterGenerate();
         return true;

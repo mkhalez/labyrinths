@@ -8,7 +8,7 @@ import academy.solvers.toolstosolve.CreatingMazeFromFile;
 import academy.solvers.toolstosolve.SolverByAStar;
 import academy.solvers.toolstosolve.SolverByDijkstra;
 import academy.tools.entites.dto.Maze;
-import academy.tools.entites.dto.Path;
+import academy.tools.entites.dto.PathInMaze;
 import academy.tools.entites.dto.Point;
 import org.junit.jupiter.api.Test;
 
@@ -28,7 +28,7 @@ public class CheckCorrectStringWithStartAndEndTest {
 
         // Act
 
-        Path pathOfSolving = solver.solve(start, end);
+        PathInMaze pathOfSolving = solver.solve(start, end);
         String result = CreatingStringFromMazeWithPath.create(maze, pathOfSolving, "#", " ", "O", "X", ".");
 
         String answer = "#######\n" + "#   #O#\n" + "### #.#\n" + "#    .#\n" + "### #.#\n" + "#   #X#\n" + "#######\n";
@@ -52,7 +52,7 @@ public class CheckCorrectStringWithStartAndEndTest {
 
         // Act
 
-        Path pathOfSolving = solver.solve(start, end);
+        PathInMaze pathOfSolving = solver.solve(start, end);
         String result = CreatingStringFromMazeWithPath.create(
                 maze, pathOfSolving, "\uD83C\uDF33", "\u3000", "\uD83E\uDDCD", "❌", "\uD83D\uDFE4");
 
@@ -83,7 +83,7 @@ public class CheckCorrectStringWithStartAndEndTest {
 
         // Act
 
-        Path pathOfSolving = solver.solve(start, end);
+        PathInMaze pathOfSolving = solver.solve(start, end);
         String result = CreatingStringFromMazeWithPath.create(maze, pathOfSolving, "#", " ", "O", "X", ".");
 
         String answer = "#########\n" + "# #     #\n"

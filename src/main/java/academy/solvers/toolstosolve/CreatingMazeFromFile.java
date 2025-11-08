@@ -2,8 +2,9 @@ package academy.solvers.toolstosolve;
 
 import academy.tools.entites.dto.Maze;
 import java.io.BufferedReader;
-import java.io.FileReader;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 
 /**
  * Парсит файл, чтобы создать матрицу смежности лабиринта содержащегося в файле определяет с какими поверхностями
@@ -21,7 +22,7 @@ public class CreatingMazeFromFile {
 
         withAdditionalElement = false;
 
-        try (BufferedReader reader = new BufferedReader(new FileReader(nameOfFile))) {
+        try (BufferedReader reader = Files.newBufferedReader(Paths.get(nameOfFile))) {
             String s;
             while ((s = reader.readLine()) != null) {
                 if (numberOfRows == 0) {
@@ -46,7 +47,7 @@ public class CreatingMazeFromFile {
         int totalNumber = rows * cols;
         int[][] matrix = new int[totalNumber][totalNumber];
 
-        try (BufferedReader reader = new BufferedReader(new FileReader((nameOfFile)))) {
+        try (BufferedReader reader = Files.newBufferedReader(Paths.get(nameOfFile))) {
             String line;
             int rowsOfCoreMatrix = 0;
             int counter = 0;

@@ -10,18 +10,21 @@ import academy.solvers.toolstosolve.CreatingMazeFromFile;
 import academy.solvers.toolstosolve.SolverByAStar;
 import academy.solvers.toolstosolve.SolverByDijkstra;
 import academy.tools.entites.dto.Maze;
-import academy.tools.entites.dto.Path;
+import academy.tools.entites.dto.PathInMaze;
 import academy.tools.entites.dto.TypeOfSurfaces;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
 public class ControllerToSolveImpl implements ControllerToSolve {
     AppConfigForSolve config;
     private Solver solver;
     private Maze startMaze;
     private OutputHandlerAfterSolve displayer;
-    private Path path;
+    private PathInMaze path;
 
     public ControllerToSolveImpl(AppConfigForSolve config) {
         this.config = config;
@@ -95,23 +98,20 @@ public class ControllerToSolveImpl implements ControllerToSolve {
                     config.surface());
         }
 
-        File fileToSave = new File(config.output());
-
-        if (!fileToSave.exists()) {
-            try {
-                File parent = fileToSave.getParentFile();
-                if (parent != null && !parent.exists()) parent.mkdirs();
-
-                if (!fileToSave.createNewFile()) return false;
-
-            } catch (IOException e) {
-                return false;
-            }
-        }
+        Path fileToSave = Paths.get(config.output());
 
         try {
-            FileWriter writer = new FileWriter(fileToSave, false);
-            writer.close();
+            Path parent = fileToSave.getParent();
+            if (parent != null && !Files.exists(parent)) {
+                Files.createDirectories(parent);
+            }
+
+            if (!Files.exists(fileToSave)) {
+                Files.createFile(fileToSave);
+            }
+
+            Files.newBufferedWriter(fileToSave).close();
+
         } catch (IOException e) {
             return false;
         }

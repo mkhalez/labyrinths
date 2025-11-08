@@ -2,7 +2,7 @@ package academy.solvers.toolstosolve;
 
 import academy.solvers.interfaces.Solver;
 import academy.tools.entites.dto.Edge;
-import academy.tools.entites.dto.Path;
+import academy.tools.entites.dto.PathInMaze;
 import academy.tools.entites.dto.Point;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -34,7 +34,7 @@ public class SolverByAStar implements Solver {
     }
 
     @Override
-    public Path solve(Point start, Point end) {
+    public PathInMaze solve(Point start, Point end) {
         int numberOfStart = start.x() * cols + start.y();
         int finishVertex = end.x() * cols + end.y();
         int[] path = new int[totalNumber];
@@ -94,7 +94,7 @@ public class SolverByAStar implements Solver {
             edges.add(new Edge(pathToFinishVertex.get(i - 1), pathToFinishVertex.get(i)));
         }
 
-        return new Path(edges, pathToFinishVertex, numberOfStart, finishVertex);
+        return new PathInMaze(edges, pathToFinishVertex, numberOfStart, finishVertex);
     }
 
     private int manhattanDistance(int currentX, int currentY, int finishX, int finishY) {
