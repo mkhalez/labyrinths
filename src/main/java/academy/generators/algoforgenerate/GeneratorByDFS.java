@@ -10,7 +10,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
-import java.util.Stack;
 
 /**
  * Класс реализует алгоритм построения лабиринта на базе DFS Алгоритм: Сначала создается матрица смежности grid-решетки

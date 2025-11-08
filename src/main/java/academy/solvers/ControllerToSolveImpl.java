@@ -13,7 +13,6 @@ import academy.tools.entites.dto.Maze;
 import academy.tools.entites.dto.PathInMaze;
 import academy.tools.entites.dto.TypeOfSurfaces;
 import java.io.File;
-import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;

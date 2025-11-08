@@ -12,8 +12,6 @@ import academy.generators.toolstodisplay.enteties.DisplayInFileAfterGenerate;
 import academy.generators.toolstodisplay.interfaces.OutputHandlerAfterGenerate;
 import academy.tools.entites.dto.Maze;
 import academy.tools.entites.dto.TypeOfSurfaces;
-import java.io.File;
-import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -73,13 +71,10 @@ public class ControllerToGenerateImpl implements ControllerToGenerate {
                 Files.createFile(filePath);
             }
 
-            try (var writer = Files.newBufferedWriter(
-                filePath, StandardOpenOption.CREATE, StandardOpenOption.WRITE)) {
-            }
+            try (var writer = Files.newBufferedWriter(filePath, StandardOpenOption.CREATE, StandardOpenOption.WRITE)) {}
         } catch (IOException e) {
             return false;
         }
-
 
         displayer = new DisplayInFileAfterGenerate();
         return true;
