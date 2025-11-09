@@ -59,7 +59,7 @@ public class MazeStringBuilder {
                             result.append(symbolOfPath);
 
                         } else {
-                            check(responce, result, surface, space, booster, symbolOfPath);
+                            check(responce, result, surface, space, booster, symbolOfPath, barrier);
                         }
                     }
                     result.append(surface).append("\n");
@@ -73,14 +73,14 @@ public class MazeStringBuilder {
                     result.append(symbolOfPath);
                     continue;
                 }
-                check(maze.adjacencyMatrix()[first][second], result, surface, space, booster, symbolOfPath);
+                check(maze.adjacencyMatrix()[first][second], result, surface, space, booster, symbolOfPath, barrier);
             }
         }
         return result.toString();
     }
 
     private static void check(
-            int response, StringBuilder result, String surface, String space, String booster, String symbolOfPath) {
+            int response, StringBuilder result, String surface, String space, String booster, String symbolOfPath, String barrier) {
         switch (response) {
             case 0:
                 result.append(surface);
@@ -97,6 +97,9 @@ public class MazeStringBuilder {
 
             case 2:
                 result.append(symbolOfPath);
+                break;
+            case 7:
+                result.append(barrier);
                 break;
             default:
                 result.append(space);

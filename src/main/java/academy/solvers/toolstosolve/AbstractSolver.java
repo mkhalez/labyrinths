@@ -70,6 +70,6 @@ public abstract class AbstractSolver implements Solver {
     protected abstract int evaluateVertex(int index, Vertex[] vertexes, int endIdx);
 
     protected boolean endCondition(Vertex[] vertexes, int endIdx) {
-        return false; // по умолчанию для Dijkstra
+        return false;
     }
 }
