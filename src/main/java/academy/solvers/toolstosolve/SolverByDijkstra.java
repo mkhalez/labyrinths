@@ -17,6 +17,6 @@ public class SolverByDijkstra extends AbstractSolver {
 
     @Override
     protected int evaluateVertex(int index, Vertex[] vertexes, int endIdx) {
-        return vertexes[index].count; 
+        return vertexes[index].count;
     }
 }

@@ -80,7 +80,13 @@ public class MazeStringBuilder {
     }
 
     private static void check(
-            int response, StringBuilder result, String surface, String space, String booster, String symbolOfPath, String barrier) {
+            int response,
+            StringBuilder result,
+            String surface,
+            String space,
+            String booster,
+            String symbolOfPath,
+            String barrier) {
         switch (response) {
             case 0:
                 result.append(surface);
