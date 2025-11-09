@@ -98,8 +98,9 @@ public class ControllerToSolveImpl implements ControllerToSolve {
         Path fileToSave = Path.of(config.output());
 
         try {
-            if (fileToSave.getParent() != null && !Files.exists(fileToSave.getParent())) {
-                Files.createDirectories(fileToSave.getParent());
+            Path parent = fileToSave.getParent();
+            if (parent != null && !Files.exists(parent)) {
+                Files.createDirectories(parent);
             }
 
             if (!Files.exists(fileToSave)) {

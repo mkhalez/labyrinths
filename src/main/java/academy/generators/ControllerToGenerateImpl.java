@@ -64,7 +64,10 @@ public class ControllerToGenerateImpl implements ControllerToGenerate {
 
         Path filePath = Path.of(config.output());
         try {
-            Files.createDirectories(filePath.getParent());
+            Path parent = filePath.getParent();
+            if (parent != null && Files.notExists(parent)) {
+                Files.createDirectories(parent);
+            }
 
             if (Files.notExists(filePath)) {
                 Files.createFile(filePath);
