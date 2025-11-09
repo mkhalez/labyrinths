@@ -12,7 +12,6 @@ import academy.solvers.toolstosolve.SolverByDijkstra;
 import academy.tools.entites.dto.Maze;
 import academy.tools.entites.dto.PathInMaze;
 import academy.tools.entites.dto.TypeOfSurfaces;
-import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -51,8 +50,8 @@ public class ControllerToSolveImpl implements ControllerToSolve {
                     config.surface());
         }
 
-        File fileWithMaze = new File(config.fileWithMaze());
-        if (!fileWithMaze.exists()) return false;
+        Path fileWithMaze = Path.of(config.fileWithMaze());
+        if (!Files.exists(fileWithMaze)) return false;
 
         startMaze = CreatingMazeFromFile.createMaze(config.fileWithMaze());
         if (startMaze == null) return false;
