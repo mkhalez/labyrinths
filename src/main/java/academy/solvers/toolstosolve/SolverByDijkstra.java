@@ -24,7 +24,7 @@ public class SolverByDijkstra implements Solver {
     private final int[][] matrix;
     private final int cols;
     private final int totalNumber;
-    private static final int INFINITY = 10000;
+    private static final int INFINITY = 100000;
 
     public SolverByDijkstra(int[][] matrix, int rows, int cols) {
         this.matrix = matrix;
