@@ -24,7 +24,7 @@ public class SolverByAStar implements Solver {
     private final int rows;
     private final int cols;
     private final int totalNumber;
-    private final int INFINITY = 10000;
+    private static final int INFINITY = 10000;
 
     public SolverByAStar(int[][] matrix, int rows, int cols) {
         this.matrix = matrix;

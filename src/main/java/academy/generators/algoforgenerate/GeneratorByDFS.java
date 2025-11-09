@@ -29,6 +29,7 @@ public class GeneratorByDFS implements Generator {
     private final int rows;
     private final int cols;
     private final int totalNumber;
+    private final Random random = new Random();
 
     public GeneratorByDFS(int height, int width) {
         rows = height;
@@ -44,7 +45,7 @@ public class GeneratorByDFS implements Generator {
         Set<Edge> usingInPathEdges = new HashSet<>();
         createGridMatrix(totalNumber, cols, rows, matrix);
 
-        Random random = new Random();
+
         int randomVertex = random.nextInt(totalNumber);
         flowOfVertex.push(randomVertex);
         passedVertex.add(randomVertex);

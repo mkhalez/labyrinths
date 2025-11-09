@@ -24,6 +24,7 @@ public class GeneratorByPrim implements Generator {
     private final int rows;
     private final int cols;
     private final int totalNumber;
+    private final Random random = new Random();
 
     public GeneratorByPrim(int height, int width) {
         rows = height;
@@ -38,8 +39,6 @@ public class GeneratorByPrim implements Generator {
         Set<Edge> edges = new HashSet<>();
 
         createGridMatrix(totalNumber, cols, rows, matrix);
-
-        Random random = new Random();
 
         int randomVertex = random.nextInt(totalNumber);
         passedVertex.add(randomVertex);

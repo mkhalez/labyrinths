@@ -14,13 +14,12 @@ public class CreatingMazeFromFile {
     private static final int CONSTRUCTION_SIGN = 0x1F6A7;
     private static final int COIN = 0x1FA99;
     private static final int SPACE = 0x3000;
-    public static boolean withAdditionalElement;
 
     public static Maze createMaze(String nameOfFile) {
         int numberOfRows = 0;
         int numberOfCols = 0;
 
-        withAdditionalElement = false;
+        boolean withAdditionalElement = false;
 
         try (BufferedReader reader = Files.newBufferedReader(Path.of(nameOfFile))) {
             String s;
@@ -58,7 +57,7 @@ public class CreatingMazeFromFile {
                     continue;
                 }
 
-                if (counter % 2 == 1) {
+                if ((counter & 1) == 1) {
                     for (int i = 2, counterInLine = 0; i < numberOfCols; i += 2, counterInLine++) {
                         int symbol = symbols[i];
                         int index = rowsOfCoreMatrix * cols + counterInLine;

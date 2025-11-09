@@ -12,6 +12,7 @@ import java.util.Random;
 public class GeneratorLoopFromTreeWithRelief implements Generator {
     private final int rows;
     private final int cols;
+    private final Random random = new Random();
 
     public GeneratorLoopFromTreeWithRelief(int height, int width) {
         rows = height;
@@ -29,7 +30,6 @@ public class GeneratorLoopFromTreeWithRelief implements Generator {
         }
         int totalNumber = cols * rows;
         int numberOfDeleteWall = (int) (3 * totalNumber);
-        Random random = new Random();
         while (numberOfDeleteWall != 0) {
             int randomCols = random.nextInt(totalNumber);
             int randomRows = random.nextInt(totalNumber);

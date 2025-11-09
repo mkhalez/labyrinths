@@ -12,6 +12,7 @@ import java.util.Random;
 public class GeneratorLoopFromTree implements Generator {
     private final int rows;
     private final int cols;
+    private final Random random = new Random();
 
     public GeneratorLoopFromTree(int height, int width) {
         rows = height;
@@ -24,7 +25,6 @@ public class GeneratorLoopFromTree implements Generator {
         Maze mazeToProcess = firtstGenerator.generate();
         int totalNumber = cols * rows;
         int numberOfDeleteWall = (int) (0.8 * totalNumber);
-        Random random = new Random();
         while (numberOfDeleteWall != 0) {
             int randomCols = random.nextInt(totalNumber);
             int randomRows = random.nextInt(totalNumber);

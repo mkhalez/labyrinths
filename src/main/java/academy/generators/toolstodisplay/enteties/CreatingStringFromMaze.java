@@ -24,7 +24,7 @@ public class CreatingStringFromMaze {
                     result.append(surface);
 
                     for (int k = 0, indexOfCellToCompare = 0; k < cols * 2 - 1; k++) {
-                        if (k % 2 == 1) {
+                        if ((k & 1) == 1) {
                             result.append(surface);
                             continue;
                         }
@@ -76,6 +76,9 @@ public class CreatingStringFromMaze {
             case 7:
                 result.append(barrier);
                 break;
+            default:
+                result.append(space);
+
         }
     }
 }

@@ -12,9 +12,6 @@ import java.util.Set;
  * @param vertexOfEnd вершина конца пути
  */
 public record PathInMaze(Set<Edge> edges, List<Integer> vertexesInPath, int vertexOfStart, int vertexOfEnd) {
-    public void Add(Edge edge) {
-        edges.add(edge);
-    }
 
     public boolean containsInEdges(Edge edge) {
         return edges.contains(edge);
