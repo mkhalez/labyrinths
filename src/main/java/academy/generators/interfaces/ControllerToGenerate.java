@@ -7,7 +7,6 @@ public interface ControllerToGenerate {
         presentation();
         return true;
     }
-    ;
 
     boolean validate();
 

@@ -22,14 +22,12 @@ import java.util.Set;
  */
 public class SolverByDijkstra implements Solver {
     private final int[][] matrix;
-    private final int rows;
     private final int cols;
     private final int totalNumber;
     private static final int INFINITY = 10000;
 
     public SolverByDijkstra(int[][] matrix, int rows, int cols) {
         this.matrix = matrix;
-        this.rows = rows;
         this.cols = cols;
         totalNumber = rows * cols;
     }

@@ -3,6 +3,7 @@ package academy.generators.toolstodisplay.enteties;
 import academy.generators.appconfig.AppConfigForGenerate;
 import academy.generators.toolstodisplay.interfaces.OutputHandlerAfterGenerate;
 import academy.tools.entites.dto.Maze;
+import academy.tools.entites.makers.Printer;
 import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -25,6 +26,7 @@ public class DisplayInFileAfterGenerate implements OutputHandlerAfterGenerate {
                 filePath, StandardOpenOption.CREATE, StandardOpenOption.WRITE, StandardOpenOption.TRUNCATE_EXISTING)) {
             writer.write(result);
         } catch (IOException e) {
+            Printer.printing("error of displaying");
         }
     }
 }

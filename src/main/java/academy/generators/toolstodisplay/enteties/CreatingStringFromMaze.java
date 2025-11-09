@@ -19,7 +19,6 @@ public class CreatingStringFromMaze {
                         result.append(surface.repeat(cols * 2 + 1)).append("\n");
                         continue;
                     }
-                    ;
 
                     result.append(surface);
 

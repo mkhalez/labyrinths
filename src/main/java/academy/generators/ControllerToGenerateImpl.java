@@ -73,7 +73,8 @@ public class ControllerToGenerateImpl implements ControllerToGenerate {
                 Files.createFile(filePath);
             }
 
-            try (var writer = Files.newBufferedWriter(filePath, StandardOpenOption.CREATE, StandardOpenOption.WRITE)) {}
+            try (var ignored =
+                    Files.newBufferedWriter(filePath, StandardOpenOption.CREATE, StandardOpenOption.WRITE)) {}
         } catch (IOException e) {
             return false;
         }

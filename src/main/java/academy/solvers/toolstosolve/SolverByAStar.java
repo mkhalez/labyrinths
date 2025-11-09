@@ -21,14 +21,12 @@ import java.util.Set;
  */
 public class SolverByAStar implements Solver {
     private final int[][] matrix;
-    private final int rows;
     private final int cols;
     private final int totalNumber;
     private static final int INFINITY = 10000;
 
     public SolverByAStar(int[][] matrix, int rows, int cols) {
         this.matrix = matrix;
-        this.rows = rows;
         this.cols = cols;
         totalNumber = rows * cols;
     }

@@ -4,6 +4,7 @@ import academy.solvers.appconfig.AppConfigForSolve;
 import academy.solvers.toolstodispaly.interfaces.OutputHandlerAfterSolve;
 import academy.tools.entites.dto.Maze;
 import academy.tools.entites.dto.PathInMaze;
+import academy.tools.entites.makers.Printer;
 import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -31,7 +32,7 @@ public class DisplayInFileAfterSolve implements OutputHandlerAfterSolve {
                 StandardOpenOption.TRUNCATE_EXISTING)) {
             writer.write(result);
         } catch (IOException e) {
-
+            Printer.printing("error of displaying");
         }
     }
 }
