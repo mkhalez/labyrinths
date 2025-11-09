@@ -23,7 +23,7 @@ public class DisplayInFileAfterSolve implements OutputHandlerAfterSolve {
                 config.surface().getEndPoint(),
                 config.surface().getSymbolOfPath());
 
-        Path outputPath = Paths.get(config.output());
+        Path outputPath = Path.of(config.output());
 
         try (BufferedWriter writer = Files.newBufferedWriter(
                 outputPath,

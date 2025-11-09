@@ -63,7 +63,7 @@ public class ControllerToGenerateImpl implements ControllerToGenerate {
                     config.algorithm(), config.width(), config.height(), config.output() + ".txt", config.surface());
         }
 
-        Path filePath = Paths.get(config.output());
+        Path filePath = Path.of(config.output());
         try {
             Files.createDirectories(filePath.getParent());
 

@@ -4,6 +4,7 @@ import academy.tools.entites.dto.Maze;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 
 /**
@@ -22,7 +23,7 @@ public class CreatingMazeFromFile {
 
         withAdditionalElement = false;
 
-        try (BufferedReader reader = Files.newBufferedReader(Paths.get(nameOfFile))) {
+        try (BufferedReader reader = Files.newBufferedReader(Path.of(nameOfFile))) {
             String s;
             while ((s = reader.readLine()) != null) {
                 if (numberOfRows == 0) {
@@ -47,7 +48,7 @@ public class CreatingMazeFromFile {
         int totalNumber = rows * cols;
         int[][] matrix = new int[totalNumber][totalNumber];
 
-        try (BufferedReader reader = Files.newBufferedReader(Paths.get(nameOfFile))) {
+        try (BufferedReader reader = Files.newBufferedReader(Path.of(nameOfFile))) {
             String line;
             int rowsOfCoreMatrix = 0;
             int counter = 0;

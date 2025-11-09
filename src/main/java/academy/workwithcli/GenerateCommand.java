@@ -10,6 +10,9 @@ import com.fasterxml.jackson.databind.ObjectReader;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Map;
 import picocli.CommandLine;
 
@@ -66,17 +69,17 @@ public class GenerateCommand implements Runnable {
         boolean successfulOperationOfYAML = true;
         if (configFileName != null) {
             if (!configFileName.endsWith(".yaml")) configFileName += ".yaml";
-            File file = new File(configFileName);
-            if (!file.exists()) successfulOperationOfYAML = false;
+            Path filePath = Path.of(configFileName);
+            if (!Files.exists(filePath)) successfulOperationOfYAML = false;
             try {
-                var map = YAML_READER.readValue(file, Map.class);
+                var map = YAML_READER.readValue(Files.newBufferedReader(filePath), Map.class);
                 if (!map.containsKey("algorithm")
                         || !map.containsKey("width")
                         || !map.containsKey("height")
                         || !map.containsKey("surface")) {
                     successfulOperationOfYAML = false;
                 } else {
-                    config = YAML_READER.readValue(file, AppConfigForGenerate.class);
+                    config = YAML_READER.readValue(Files.newBufferedReader(filePath), AppConfigForGenerate.class);
                 }
             } catch (IOException e) {
                 successfulOperationOfYAML = false;

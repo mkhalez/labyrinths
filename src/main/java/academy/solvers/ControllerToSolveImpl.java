@@ -97,7 +97,7 @@ public class ControllerToSolveImpl implements ControllerToSolve {
                     config.surface());
         }
 
-        Path fileToSave = Paths.get(config.output());
+        Path fileToSave = Path.of(config.output());
 
         try {
             Path parent = fileToSave.getParent();

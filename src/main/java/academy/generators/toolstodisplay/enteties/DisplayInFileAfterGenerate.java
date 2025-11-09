@@ -6,6 +6,10 @@ import academy.tools.entites.dto.Maze;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
 
 public class DisplayInFileAfterGenerate implements OutputHandlerAfterGenerate {
     @Override
@@ -17,10 +21,15 @@ public class DisplayInFileAfterGenerate implements OutputHandlerAfterGenerate {
                 config.surface().getBooster(),
                 config.surface().getBarrier());
 
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(config.output(), false))) {
+        Path filePath = Path.of(config.output());
+
+        try (BufferedWriter writer = Files.newBufferedWriter(
+            filePath,
+            StandardOpenOption.CREATE,
+            StandardOpenOption.WRITE,
+            StandardOpenOption.TRUNCATE_EXISTING)) {
             writer.write(result);
         } catch (IOException e) {
-
         }
     }
 }
