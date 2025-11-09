@@ -6,14 +6,15 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import academy.generators.algoforgenerate.GeneratorByDFS;
 import academy.generators.algoforgenerate.GeneratorByPrim;
 import academy.generators.interfaces.Generator;
-import academy.generators.toolstodisplay.enteties.CreatingStringFromMaze;
 import academy.solvers.interfaces.Solver;
-import academy.solvers.toolstodispaly.entites.CreatingStringFromMazeWithPath;
 import academy.solvers.toolstosolve.CreatingMazeFromFile;
 import academy.solvers.toolstosolve.SolverByDijkstra;
 import academy.tools.entites.dto.Maze;
 import academy.tools.entites.dto.PathInMaze;
 import academy.tools.entites.dto.Point;
+import academy.tools.entites.makers.MazeStringBuilder;
+import java.util.ArrayList;
+import java.util.HashSet;
 import org.junit.jupiter.api.Test;
 
 public class CheckCorrectFormatOfStringTest {
@@ -24,7 +25,9 @@ public class CheckCorrectFormatOfStringTest {
         Maze maze = generator.generate();
 
         // Act
-        String result = CreatingStringFromMaze.create(maze, "#", " ", "*", "%");
+        String result = MazeStringBuilder.create(
+                maze, new PathInMaze(new HashSet<>(), new ArrayList<>(), -1, -1), "#", " ", "O", "X", ".", "*", "%");
+        // String result = CreatingStringFromMaze.create(maze, "#", " ", "*", "%");
 
         // Assert
         assertEquals("###\n# #\n###\n", result);
@@ -37,7 +40,18 @@ public class CheckCorrectFormatOfStringTest {
         Maze maze = generator.generate();
 
         // Act
-        String result = CreatingStringFromMaze.create(maze, "\uD83C\uDF33", "\u3000", "\uD83E\uDE99", "\uD83D\uDEA7");
+        String result = MazeStringBuilder.create(
+                maze,
+                new PathInMaze(new HashSet<>(), new ArrayList<>(), -1, -1),
+                "\uD83C\uDF33",
+                "\u3000",
+                "0",
+                "X",
+                "/",
+                "\uD83E\uDE99",
+                "\uD83D\uDEA7");
+        // String result = CreatingStringFromMaze.create(maze, "\uD83C\uDF33", "\u3000", "\uD83E\uDE99",
+        // "\uD83D\uDEA7");
         String answer = "\uD83C\uDF33\uD83C\uDF33\uD83C\uDF33\n" + "\uD83C\uDF33　\uD83C\uDF33\n"
                 + "\uD83C\uDF33　\uD83C\uDF33\n"
                 + "\uD83C\uDF33　\uD83C\uDF33\n"
@@ -60,7 +74,9 @@ public class CheckCorrectFormatOfStringTest {
         Maze maze = generator.generate();
 
         // Act
-        String result = CreatingStringFromMaze.create(maze, "#", " ", "*", "%");
+        String result = MazeStringBuilder.create(
+                maze, new PathInMaze(new HashSet<>(), new ArrayList<>(), -1, -1), "#", " ", "O", "X", ".", "*", "%");
+        // String result = CreatingStringFromMaze.create(maze, "#", " ", "*", "%");
         String firstOption = "#####\n" + "# # #\n" + "# # #\n" + "#   #\n" + "#####\n";
         String secondOption = "#####\n" + "#   #\n" + "# # #\n" + "# # #\n" + "#####\n";
         String thirdOption = "#####\n" + "#   #\n" + "### #\n" + "#   #\n" + "#####\n";
@@ -87,9 +103,10 @@ public class CheckCorrectFormatOfStringTest {
         Point end = new Point(2, 1);
 
         // Act
-
         PathInMaze pathOfSolving = solver.solve(start, end);
-        String result = CreatingStringFromMazeWithPath.create(maze, pathOfSolving, "#", " ", "O", "X", ".");
+        String result = MazeStringBuilder.create(maze, pathOfSolving, "#", " ", "O", "X", ".", "*", "%");
+
+        // String result = CreatingStringFromMazeWithPath.create(maze, pathOfSolving, "#", " ", "O", "X", ".");
 
         String answer = "#######\n" + "#O  # #\n" + "#.### #\n" + "#.#   #\n" + "#.### #\n" + "#..X  #\n" + "#######\n";
 
