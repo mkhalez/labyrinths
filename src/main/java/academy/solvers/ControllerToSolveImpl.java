@@ -16,7 +16,6 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 public class ControllerToSolveImpl implements ControllerToSolve {
     AppConfigForSolve config;
@@ -97,7 +96,7 @@ public class ControllerToSolveImpl implements ControllerToSolve {
                     config.surface());
         }
 
-        Path fileToSave = Paths.get(config.output());
+        Path fileToSave = Path.of(config.output());
 
         try {
             Path parent = fileToSave.getParent();
