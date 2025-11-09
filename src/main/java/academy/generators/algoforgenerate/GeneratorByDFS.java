@@ -45,7 +45,6 @@ public class GeneratorByDFS implements Generator {
         Set<Edge> usingInPathEdges = new HashSet<>();
         createGridMatrix(totalNumber, cols, rows, matrix);
 
-
         int randomVertex = random.nextInt(totalNumber);
         flowOfVertex.push(randomVertex);
         passedVertex.add(randomVertex);

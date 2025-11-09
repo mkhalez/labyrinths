@@ -78,7 +78,6 @@ public class CreatingStringFromMaze {
                 break;
             default:
                 result.append(space);
-
         }
     }
 }

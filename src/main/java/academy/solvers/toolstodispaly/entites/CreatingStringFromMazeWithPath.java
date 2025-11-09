@@ -83,7 +83,6 @@ public class CreatingStringFromMazeWithPath {
                         result.append(symbolOfPath);
                     default:
                         result.append(space);
-
                 }
             }
         }
