@@ -5,7 +5,6 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 /**
  * Парсит файл, чтобы создать матрицу смежности лабиринта содержащегося в файле определяет с какими поверхностями
