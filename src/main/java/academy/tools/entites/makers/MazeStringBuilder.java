@@ -45,7 +45,7 @@ public class MazeStringBuilder {
                         continue;
                     }
 
-                    lineBetweenRooms(mazeConfig, result, i, rows, cols);
+                    lineBetweenRooms(mazeConfig, result, i, cols);
 
                     continue;
                 }
