@@ -93,7 +93,7 @@ public class MazeStringBuilder {
     }
 
     private static void lineBetweenRooms(
-            MazeConfigurationForBuilder mazeConfig, StringBuilder result, int i, int rows, int cols) {
+            MazeConfigurationForBuilder mazeConfig, StringBuilder result, int i, int cols) {
         result.append(mazeConfig.surface());
 
         for (int k = 0, indexOfCellToCompare = 0; k < cols * 2 - 1; k++) {
