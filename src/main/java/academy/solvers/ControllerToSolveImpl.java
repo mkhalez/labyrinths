@@ -22,7 +22,7 @@ public class ControllerToSolveImpl implements ControllerToSolve {
     private Maze startMaze;
     private OutputHandlerAfterSolve displayer;
     private PathInMaze path;
-    private final String POINT_TXT = ".txt";
+    private static final String POINT_TXT = ".txt";
 
     public ControllerToSolveImpl(AppConfigForSolve config) {
         this.config = config;

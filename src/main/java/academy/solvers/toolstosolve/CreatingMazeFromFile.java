@@ -57,7 +57,7 @@ public class CreatingMazeFromFile {
                     continue;
                 }
 
-                if (counter % 2 == 1) {
+                if (counter % 2 != 0) {
                     for (int i = 2, counterInLine = 0; i < numberOfCols; i += 2, counterInLine++) {
                         int symbol = symbols[i];
                         int index = rowsOfCoreMatrix * cols + counterInLine;
