@@ -4,7 +4,11 @@ import academy.solvers.interfaces.Solver;
 import academy.tools.entites.dto.Edge;
 import academy.tools.entites.dto.PathInMaze;
 import academy.tools.entites.dto.Point;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 public abstract class AbstractSolver implements Solver {
     protected final int[][] matrix;

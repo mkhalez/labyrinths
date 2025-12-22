@@ -57,7 +57,7 @@ public class CreatingMazeFromFile {
                     continue;
                 }
 
-                if ((counter & 1) == 1) {
+                if (counter % 2 == 1) {
                     for (int i = 2, counterInLine = 0; i < numberOfCols; i += 2, counterInLine++) {
                         int symbol = symbols[i];
                         int index = rowsOfCoreMatrix * cols + counterInLine;
@@ -89,10 +89,7 @@ public class CreatingMazeFromFile {
         if (symbol == SPACE && withAdditionalElement) {
             matrix[index][index + shift] = 5;
             matrix[index + shift][index] = 5;
-        } else if (symbol == SPACE) {
-            matrix[index][index + shift] = 1;
-            matrix[index + shift][index] = 1;
-        } else if (symbol == ' ') {
+        } else if (symbol == ' ' || symbol == SPACE) {
             matrix[index][index + shift] = 1;
             matrix[index + shift][index] = 1;
         } else if (symbol == '*' || symbol == COIN) {

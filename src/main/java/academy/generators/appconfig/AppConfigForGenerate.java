@@ -11,15 +11,4 @@ import academy.tools.entites.dto.TypeOfSurfaces;
  * @param output файл, куда будет записан результат(опционально)
  * @param surface типы поверхностей(ASCII, GRAY_WALL(юникод-символы))
  */
-public record AppConfigForGenerate(String algorithm, int width, int height, String output, TypeOfSurfaces surface) {
-    //    @Override
-    //    public String toString() {
-    //        return
-    //            """
-    //                algorithm: %s
-    //                width: %d
-    //                height: %d
-    //                output: %s
-    //                """.formatted(algorithm, width, height, output);
-    //    }
-}
+public record AppConfigForGenerate(String algorithm, int width, int height, String output, TypeOfSurfaces surface) {}

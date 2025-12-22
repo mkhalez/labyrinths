@@ -29,6 +29,12 @@ public class ControllerToGenerateImpl implements ControllerToGenerate {
 
     @Override
     public boolean validate() {
+        final String PRIM = "prim";
+        final String DFS = "dfs";
+        final String MAZE_WITH_LOOP = "mazewithloop";
+        final String MAZE_WITH_LOOP_AND_RELIEF = "mazewithloopandrelief";
+        final String POINT_TXT = ".txt";
+
         if (config.surface() == null)
             config = new AppConfigForGenerate(
                     config.algorithm(), config.width(), config.height(), config.output(), TypeOfSurfaces.ASCII);
@@ -36,16 +42,16 @@ public class ControllerToGenerateImpl implements ControllerToGenerate {
         if (config.width() < 1 || config.width() > 75 || config.height() < 1 || config.height() > 75) return false;
 
         switch (config.algorithm()) {
-            case "prim":
+            case PRIM:
                 generator = new GeneratorByPrim(config.height(), config.width());
                 break;
-            case "dfs":
+            case DFS:
                 generator = new GeneratorByDFS(config.height(), config.width());
                 break;
-            case "mazewithloop":
+            case MAZE_WITH_LOOP:
                 generator = new GeneratorLoopFromTree(config.height(), config.width());
                 break;
-            case "mazewithloopandrelief":
+            case MAZE_WITH_LOOP_AND_RELIEF:
                 generator = new GeneratorLoopFromTreeWithRelief(config.height(), config.width());
                 break;
             default:
@@ -57,7 +63,7 @@ public class ControllerToGenerateImpl implements ControllerToGenerate {
             return true;
         }
 
-        if (!config.output().endsWith(".txt")) {
+        if (!config.output().endsWith(POINT_TXT)) {
             config = new AppConfigForGenerate(
                     config.algorithm(), config.width(), config.height(), config.output() + ".txt", config.surface());
         }

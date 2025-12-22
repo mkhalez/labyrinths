@@ -7,6 +7,7 @@ import academy.solvers.toolstosolve.CreatingMazeFromFile;
 import academy.solvers.toolstosolve.SolverByAStar;
 import academy.solvers.toolstosolve.SolverByDijkstra;
 import academy.tools.entites.dto.Maze;
+import academy.tools.entites.dto.MazeConfigurationForBuilder;
 import academy.tools.entites.dto.PathInMaze;
 import academy.tools.entites.dto.Point;
 import academy.tools.entites.makers.MazeStringBuilder;
@@ -27,10 +28,9 @@ public class CheckCorrectStringWithStartAndEndTest {
         Point end = new Point(2, 2);
 
         // Act
-
         PathInMaze pathOfSolving = solver.solve(start, end);
-        String result = MazeStringBuilder.create(maze, pathOfSolving, "#", " ", "O", "X", ".", "*", "%");
-
+        String result = MazeStringBuilder.create(
+                new MazeConfigurationForBuilder(maze, pathOfSolving, "#", " ", "O", "X", ".", "*", "%"));
         String answer = "#######\n" + "#   #O#\n" + "### #.#\n" + "#    .#\n" + "### #.#\n" + "#   #X#\n" + "#######\n";
 
         // Assert
@@ -51,9 +51,8 @@ public class CheckCorrectStringWithStartAndEndTest {
         Point end = new Point(2, 0);
 
         // Act
-
         PathInMaze pathOfSolving = solver.solve(start, end);
-        String result = MazeStringBuilder.create(
+        String result = MazeStringBuilder.create(new MazeConfigurationForBuilder(
                 maze,
                 pathOfSolving,
                 "\uD83C\uDF33",
@@ -62,9 +61,7 @@ public class CheckCorrectStringWithStartAndEndTest {
                 "❌",
                 "\uD83D\uDFE4",
                 "\uD83E\uDE99",
-                "\uD83D\uDEA7");
-        // String result = CreatingStringFromMazeWithPath.create(maze, pathOfSolving, "\uD83C\uDF33", "\u3000",
-        // "\uD83E\uDDCD", "❌", "\uD83D\uDFE4");
+                "\uD83D\uDEA7"));
 
         String answer = "" + "\uD83C\uDF33\uD83C\uDF33\uD83C\uDF33\uD83C\uDF33\uD83C\uDF33\n"
                 + "\uD83C\uDF33\uD83E\uDDCD\uD83C\uDF33　\uD83C\uDF33\n"
@@ -94,8 +91,8 @@ public class CheckCorrectStringWithStartAndEndTest {
         // Act
 
         PathInMaze pathOfSolving = solver.solve(start, end);
-        String result = MazeStringBuilder.create(maze, pathOfSolving, "#", " ", "O", "X", ".", "*", "%");
-
+        String result = MazeStringBuilder.create(
+                new MazeConfigurationForBuilder(maze, pathOfSolving, "#", " ", "O", "X", ".", "*", "%"));
         String answer = "#########\n" + "# #     #\n"
                 + "# ### # #\n"
                 + "#  X..# #\n"

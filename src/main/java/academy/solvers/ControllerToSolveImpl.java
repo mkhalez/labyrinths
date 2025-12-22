@@ -22,6 +22,7 @@ public class ControllerToSolveImpl implements ControllerToSolve {
     private Maze startMaze;
     private OutputHandlerAfterSolve displayer;
     private PathInMaze path;
+    private final String POINT_TXT = ".txt";
 
     public ControllerToSolveImpl(AppConfigForSolve config) {
         this.config = config;
@@ -29,25 +30,14 @@ public class ControllerToSolveImpl implements ControllerToSolve {
 
     @Override
     public boolean validate() {
+        final String DIJKSTRA = "dijkstra";
+        final String ASTAR = "astar";
 
-        if (config.surface() == null)
-            config = new AppConfigForSolve(
-                    config.algorithm(),
-                    config.fileWithMaze(),
-                    config.start(),
-                    config.end(),
-                    config.output(),
-                    TypeOfSurfaces.ASCII);
+        if (config.surface() == null) config = createConfigWithDefaultSurface();
 
         if (config.fileWithMaze() == null) return false;
-        if (!config.fileWithMaze().endsWith(".txt")) {
-            config = new AppConfigForSolve(
-                    config.algorithm(),
-                    config.fileWithMaze() + ".txt",
-                    config.start(),
-                    config.end(),
-                    config.output(),
-                    config.surface());
+        if (!config.fileWithMaze().endsWith(POINT_TXT)) {
+            config = createConfigWhichEndsTxtForFile();
         }
 
         Path fileWithMaze = Path.of(config.fileWithMaze());
@@ -57,11 +47,11 @@ public class ControllerToSolveImpl implements ControllerToSolve {
         if (startMaze == null) return false;
 
         switch (config.algorithm()) {
-            case "dijkstra":
+            case DIJKSTRA:
                 solver = new SolverByDijkstra(
                         startMaze.adjacencyMatrix(), startMaze.initialRows(), startMaze.initialCols());
                 break;
-            case "astar":
+            case ASTAR:
                 solver = new SolverByAStar(
                         startMaze.adjacencyMatrix(), startMaze.initialRows(), startMaze.initialCols());
                 break;
@@ -85,29 +75,14 @@ public class ControllerToSolveImpl implements ControllerToSolve {
             return true;
         }
 
-        if (!config.output().endsWith(".txt")) {
-            config = new AppConfigForSolve(
-                    config.algorithm(),
-                    config.fileWithMaze(),
-                    config.start(),
-                    config.end(),
-                    config.output() + ".txt",
-                    config.surface());
+        if (!config.output().endsWith(POINT_TXT)) {
+            config = createConfigWhichEndsTxtForOutPut();
         }
 
         Path fileToSave = Path.of(config.output());
 
         try {
-            Path parent = fileToSave.getParent();
-            if (parent != null && !Files.exists(parent)) {
-                Files.createDirectories(parent);
-            }
-
-            if (!Files.exists(fileToSave)) {
-                Files.createFile(fileToSave);
-            }
-
-            Files.newBufferedWriter(fileToSave).close();
+            creatingFile(fileToSave);
 
         } catch (IOException e) {
             return false;
@@ -116,6 +91,49 @@ public class ControllerToSolveImpl implements ControllerToSolve {
         displayer = new DisplayInFileAfterSolve();
 
         return true;
+    }
+
+    public AppConfigForSolve createConfigWithDefaultSurface() {
+        return new AppConfigForSolve(
+                config.algorithm(),
+                config.fileWithMaze(),
+                config.start(),
+                config.end(),
+                config.output(),
+                TypeOfSurfaces.ASCII);
+    }
+
+    public AppConfigForSolve createConfigWhichEndsTxtForFile() {
+        return new AppConfigForSolve(
+                config.algorithm(),
+                config.fileWithMaze() + POINT_TXT,
+                config.start(),
+                config.end(),
+                config.output(),
+                config.surface());
+    }
+
+    public AppConfigForSolve createConfigWhichEndsTxtForOutPut() {
+        return new AppConfigForSolve(
+                config.algorithm(),
+                config.fileWithMaze(),
+                config.start(),
+                config.end(),
+                config.output() + POINT_TXT,
+                config.surface());
+    }
+
+    private void creatingFile(Path fileToSave) throws IOException {
+        Path parent = fileToSave.getParent();
+        if (parent != null && !Files.exists(parent)) {
+            Files.createDirectories(parent);
+        }
+
+        if (!Files.exists(fileToSave)) {
+            Files.createFile(fileToSave);
+        }
+
+        Files.newBufferedWriter(fileToSave).close();
     }
 
     @Override

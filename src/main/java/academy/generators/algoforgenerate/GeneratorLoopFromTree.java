@@ -24,13 +24,13 @@ public class GeneratorLoopFromTree implements Generator {
         Generator firtstGenerator = new GeneratorByPrim(rows, cols);
         Maze mazeToProcess = firtstGenerator.generate();
         int totalNumber = cols * rows;
-        int numberOfDeleteWall = (int) (0.8 * totalNumber);
-        while (numberOfDeleteWall != 0) {
+        int numberOfDeleteCell = (int) (0.8 * totalNumber);
+        while (numberOfDeleteCell != 0) {
             int randomCols = random.nextInt(totalNumber);
             int randomRows = random.nextInt(totalNumber);
             mazeToProcess.adjacencyMatrix()[randomRows][randomCols] = 1;
             mazeToProcess.adjacencyMatrix()[randomCols][randomRows] = 1;
-            numberOfDeleteWall--;
+            numberOfDeleteCell--;
         }
         return mazeToProcess;
     }

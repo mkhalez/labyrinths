@@ -28,30 +28,32 @@ public class GeneratorLoopFromTreeWithRelief implements Generator {
                 if (mazeToProcess.adjacencyMatrix()[i][j] == 1) mazeToProcess.adjacencyMatrix()[i][j] = 5;
             }
         }
+        fillCellWithRandomSurface(mazeToProcess, 0);
+        fillCellWithRandomSurface(mazeToProcess, 1);
+
+        return mazeToProcess;
+    }
+
+    private void fillCellWithRandomSurface(Maze mazeToProcess, int variation) {
         int totalNumber = cols * rows;
         int numberOfDeleteWall = (int) (3 * totalNumber);
         while (numberOfDeleteWall != 0) {
             int randomCols = random.nextInt(totalNumber);
             int randomRows = random.nextInt(totalNumber);
-            mazeToProcess.adjacencyMatrix()[randomRows][randomCols] = 5;
-            mazeToProcess.adjacencyMatrix()[randomCols][randomRows] = 5;
-            numberOfDeleteWall--;
-        }
-
-        numberOfDeleteWall = (int) (3 * totalNumber);
-        while (numberOfDeleteWall != 0) {
-            int randomCols = random.nextInt(totalNumber);
-            int randomRows = random.nextInt(totalNumber);
-            if (numberOfDeleteWall % 2 == 0) {
-                mazeToProcess.adjacencyMatrix()[randomRows][randomCols] = 7;
-                mazeToProcess.adjacencyMatrix()[randomCols][randomRows] = 7;
+            if (variation == 0) {
+                mazeToProcess.adjacencyMatrix()[randomRows][randomCols] = 5;
+                mazeToProcess.adjacencyMatrix()[randomCols][randomRows] = 5;
             } else {
-                mazeToProcess.adjacencyMatrix()[randomRows][randomCols] = 3;
-                mazeToProcess.adjacencyMatrix()[randomCols][randomRows] = 3;
+                if (numberOfDeleteWall % 2 == 0 && mazeToProcess.adjacencyMatrix()[randomRows][randomCols] != 3) {
+                    mazeToProcess.adjacencyMatrix()[randomRows][randomCols] = 7;
+                    mazeToProcess.adjacencyMatrix()[randomCols][randomRows] = 7;
+                } else if (mazeToProcess.adjacencyMatrix()[randomRows][randomCols] != 7) {
+                    mazeToProcess.adjacencyMatrix()[randomRows][randomCols] = 3;
+                    mazeToProcess.adjacencyMatrix()[randomCols][randomRows] = 3;
+                }
             }
+
             numberOfDeleteWall--;
         }
-
-        return mazeToProcess;
     }
 }

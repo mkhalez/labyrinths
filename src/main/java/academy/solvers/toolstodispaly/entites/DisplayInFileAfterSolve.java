@@ -3,9 +3,9 @@ package academy.solvers.toolstodispaly.entites;
 import academy.solvers.appconfig.AppConfigForSolve;
 import academy.solvers.toolstodispaly.interfaces.OutputHandlerAfterSolve;
 import academy.tools.entites.dto.Maze;
+import academy.tools.entites.dto.MazeConfigurationForBuilder;
 import academy.tools.entites.dto.PathInMaze;
 import academy.tools.entites.makers.MazeStringBuilder;
-import academy.tools.entites.makers.Printer;
 import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -16,7 +16,7 @@ public class DisplayInFileAfterSolve implements OutputHandlerAfterSolve {
     @Override
     public void display(Maze maze, AppConfigForSolve config, PathInMaze path) {
 
-        String result = MazeStringBuilder.create(
+        String result = MazeStringBuilder.create(new MazeConfigurationForBuilder(
                 maze,
                 path,
                 config.surface().getSurface(),
@@ -25,7 +25,7 @@ public class DisplayInFileAfterSolve implements OutputHandlerAfterSolve {
                 config.surface().getEndPoint(),
                 config.surface().getSymbolOfPath(),
                 config.surface().getBooster(),
-                config.surface().getBarrier());
+                config.surface().getBarrier()));
 
         Path outputPath = Path.of(config.output());
 
@@ -36,7 +36,7 @@ public class DisplayInFileAfterSolve implements OutputHandlerAfterSolve {
                 StandardOpenOption.TRUNCATE_EXISTING)) {
             writer.write(result);
         } catch (IOException e) {
-            Printer.printing("error of displaying");
+            System.out.println("error of displaying");
         }
     }
 }
